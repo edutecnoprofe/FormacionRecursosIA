@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity6 · Avanzada. Vídeos con HyperFrames: instalación y primer vídeo</title>
+<meta name="description" content="Describe un vídeo corto con tus palabras y deja que Antigravity lo cree con HyperFrames y lo guarde como MP4. Ejemplo: diez segundos para presentar una unidad.">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="cabecera">
+<p class="serie"><a href="../index.html">Recursos con IA: Antigravity</a> · Antigravity6 · Avanzada</p>
+<h1>Vídeos con HyperFrames: instalación y primer vídeo</h1>
+<p class="entrada">Describe un vídeo corto con tus palabras y deja que Antigravity lo cree con HyperFrames y lo guarde como MP4. Ejemplo: diez segundos para presentar una unidad.</p>
+</header>
+<main>
+
+
+<section class="caja"><h2>Objetivo</h2><p>Instalar las skills de HyperFrames en una carpeta de práctica y crear un primer vídeo MP4 a partir de una descripción.</p></section>
+<section><h2>Ideas clave</h2><div class="conceptos"><div class="concepto"><code>HyperFrames</code><p>Herramienta gratuita y de código abierto (Apache 2.0): crea el vídeo como una página web animada y lo convierte en MP4.</p></div><div class="concepto"><code>Requisitos</code><p>Node.js 22 o superior y FFmpeg instalados en el ordenador. El agente puede comprobarlo.</p></div><div class="concepto"><code>Skill</code><p>Un manual de instrucciones para el agente: le enseña a usar una herramienta. Se instala por proyecto.</p></div><div class="concepto"><code>Nota de uso</code><p>HyperFrames envía datos de uso anónimos. Puedes desactivarlo.</p></div></div></section>
+<section><h2>Paso a paso</h2><section class="paso" id="paso-1">
+<h3><span class="paso-n">1</span>Lo que vas a crear</h3>
+<p>Un vídeo de diez segundos para presentar una unidad en clase.</p>
+<figure><a href="img/uso_video.jpg" target="_blank"><img src="img/uso_video.jpg" alt="Lo que vas a crear" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Textos animados</li><li><span class="num">2</span>Estilo descrito con palabras</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-2">
+<h3><span class="paso-n">2</span>Carpeta nueva</h3>
+<p>Crea una carpeta de práctica vacía y ábrela como proyecto.</p>
+<figure><a href="img/01_proyecto.jpg" target="_blank"><img src="img/01_proyecto.jpg" alt="Carpeta nueva" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>video_hyperframes</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-3">
+<h3><span class="paso-n">3</span>Prepara el proyecto</h3>
+<p>Pide que compruebe Node y FFmpeg y que instale las skills de HyperFrames solo en este proyecto.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Prepara este proyecto para hacer vídeos con HyperFrames. Primero comprueba que tengo Node.js 22 o superior y FFmpeg. Después instala las skills de HyperFrames solo en este proyecto con: npx skills add heygen-com/hyperframes (las Core Skills, para Antigravity). No hagas nada más y dime el resultado en tres líneas.</span></div>
+<figure><a href="img/02_peticion_instalar.jpg" target="_blank"><img src="img/02_peticion_instalar.jpg" alt="Prepara el proyecto" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Comprobar Node y FFmpeg</li><li><span class="num">2</span>Instalar las skills solo aquí</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-4">
+<h3><span class="paso-n">4</span>Permiso para instalar</h3>
+<p>Lee qué va a hacer: solo descarga las skills oficiales de HyperFrames. Instala solo skills de fuentes que conozcas.</p>
+<figure><a href="img/04_permiso_instalar.jpg" target="_blank"><img src="img/04_permiso_instalar.jpg" alt="Permiso para instalar" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>¿Instalar las skills?</li><li><span class="num">2</span>Una vez · conversación · siempre · no</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-5">
+<h3><span class="paso-n">5</span>Instalación lista</h3>
+<p>Node y FFmpeg están bien, y las skills quedan en la carpeta <i>.agents/skills</i> del proyecto.</p>
+<figure><a href="img/05_instalado.jpg" target="_blank"><img src="img/05_instalado.jpg" alt="Instalación lista" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Node y FFmpeg</li><li><span class="num">2</span>6 skills en .agents/skills</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-6">
+<h3><span class="paso-n">6</span>Conversación nueva y /hyperframes</h3>
+<p>Abre una conversación nueva para que el agente cargue las skills. Escribe <b>/hyper</b> y elige <b>hyperframes</b>.</p>
+<figure><a href="img/06_barra.jpg" target="_blank"><img src="img/06_barra.jpg" alt="Conversación nueva y /hyperframes" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>/hyper</li><li><span class="num">2</span>hyperframes</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-7">
+<h3><span class="paso-n">7</span>Describe tu vídeo</h3>
+<p>Cuánto dura, qué dice en cada momento y cómo se ve. Y pide que lo renderice en MP4.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Haz un vídeo de 10 segundos, 1920x1080, para presentar una unidad, por ejemplo «El ciclo del agua» de 1.º de ESO. Tres momentos: el título; luego «Evaporación · Condensación · Precipitación» apareciendo de una en una; y al final «¿Adónde va el agua de un charco?». Estilo: fondo azul marino, textos blancos grandes con tipografía redondeada, acentos amarillos, animaciones suaves. Sin audio. Renderiza el MP4 al terminar y dime dónde está.</span></div>
+<figure><a href="img/07_peticion_video.jpg" target="_blank"><img src="img/07_peticion_video.jpg" alt="Describe tu vídeo" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>hyperframes</li><li><span class="num">2</span>Momentos y estilo</li><li><span class="num">3</span>Renderiza el MP4</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-8">
+<h3><span class="paso-n">8</span>Di que no a la nota de uso</h3>
+<p>El agente avisa de que HyperFrames envía una nota de uso. Elige <b>No</b> y escríbele que la desactive.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">No envíes la nota de uso: desactívala. Tampoco abras el servidor de vista previa; renderiza el MP4 directamente.</span></div>
+<figure><a href="img/10_decir_no.jpg" target="_blank"><img src="img/10_decir_no.jpg" alt="Di que no a la nota de uso" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Nota de uso</li><li><span class="num">2</span>No: desactívala</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-9">
+<h3><span class="paso-n">9</span>Resultado</h3>
+<p>Te dice dónde está el MP4 y qué ha hecho en cada momento. Los colores quedan en un archivo que puedes cambiar después.</p>
+<figure><a href="img/11_resultado.jpg" target="_blank"><img src="img/11_resultado.jpg" alt="Resultado" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>El MP4</li><li><span class="num">2</span>Colores editables</li><li><span class="num">3</span>Tres momentos</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-10">
+<h3><span class="paso-n">10</span>El vídeo</h3>
+<p>Título, las tres fases de una en una y una pregunta para empezar la clase.</p>
+<figure><a href="img/13_video_fases.jpg" target="_blank"><img src="img/13_video_fases.jpg" alt="El vídeo" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>De una en una</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-11">
+<h3><span class="paso-n">11</span>¿Y la cuota?</h3>
+<p>Instalar y hacer este vídeo gastó unos nueve puntos de la semana. Ten claro el vídeo antes de pedirlo.</p>
+<figure><a href="img/15_cuota.jpg" target="_blank"><img src="img/15_cuota.jpg" alt="¿Y la cuota?" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Unos nueve puntos menos</li></ol></figcaption></figure>
+</section></section>
+<section class="caja"><h2>Resumen</h2><ul><li>Carpeta nueva de práctica.</li><li>Skills solo en ese proyecto, de fuentes que conozcas.</li><li>Conversación nueva con /hyperframes.</li><li>Una descripción clara: duración, momentos y estilo.</li></ul></section>
+<section><h2>Si algo falla</h2><ul class="errores"><li><b>«node» o «ffmpeg» no se reconoce.</b> Falta instalarlos. Pide al agente que te diga cómo, o instálalos desde sus webs oficiales y abre de nuevo Antigravity.</li><li><b>No aparece hyperframes al escribir /.</b> Abre una conversación nueva en el mismo proyecto: las skills se cargan al empezar.</li></ul></section>
+<section class="caja tarea"><h2>Tarea</h2><p>Instala HyperFrames en una carpeta de práctica y crea un vídeo de unos diez segundos para presentar una unidad o una actividad de tu materia. Entrega el MP4 y la petición que usaste.</p></section>
+<nav class="navegacion"><a href="../ag05-crea-un-recurso/index.html">← Crea un recurso o una práctica</a><span></span></nav>
+</main>
+<footer class="pie"><p>Recursos con IA: Antigravity · Formación en Centro · Nivel avanzado · <a href="../index.html">Todos los tutoriales</a> · <a href="https://github.com/edutecnoprofe/FormacionRecursosIA/blob/main/LICENSE">Licencia CC BY-NC-ND 4.0</a>. Google Antigravity y Gemini son marcas de Google; este material no está afiliado a Google.</p></footer>
+<script>
+document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard.writeText(b.parentElement.querySelector('.texto').innerText);
+  b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500);
+}));
+</script>
+</body>
+</html>

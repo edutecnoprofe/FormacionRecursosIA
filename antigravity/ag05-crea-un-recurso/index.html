@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity5 · Avanzada. Crea un recurso o una práctica</title>
+<meta name="description" content="Un recurso completo para clase con muy poca cuota: plan cerrado en Gemini, esfuerzo Medium, las pruebas las haces tú y los cambios, de uno en uno. Ejemplo: una línea del tiempo de la Edad Media.">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="cabecera">
+<p class="serie"><a href="../index.html">Recursos con IA: Antigravity</a> · Antigravity5 · Avanzada</p>
+<h1>Crea un recurso o una práctica</h1>
+<p class="entrada">Un recurso completo para clase con muy poca cuota: plan cerrado en Gemini, esfuerzo Medium, las pruebas las haces tú y los cambios, de uno en uno. Ejemplo: una línea del tiempo de la Edad Media.</p>
+</header>
+<main>
+
+
+<section class="caja"><h2>Objetivo</h2><p>Crear un recurso interactivo a partir de un plan de Gemini, probarlo tú y mejorarlo con un cambio concreto.</p></section>
+<section><h2>Ideas clave</h2><div class="conceptos"><div class="concepto"><code>Plan directo</code><p>Si conoces bien el tema, no hace falta investigar: pide a Gemini el plan directamente.</p></div><div class="concepto"><code>Sin comprobaciones del agente</code><p>«No hagas comprobaciones en el navegador: lo pruebo yo» ahorra muchos pasos.</p></div><div class="concepto"><code>Un cambio cada vez</code><p>Pide un cambio concreto y añade «no toques nada más».</p></div></div></section>
+<section><h2>Paso a paso</h2><section class="paso" id="paso-1">
+<h3><span class="paso-n">1</span>Lo que vas a crear</h3>
+<p>Una línea del tiempo con un modo para explicar en el proyector y otro para practicar.</p>
+<figure><a href="img/uso_linea.jpg" target="_blank"><img src="img/uso_linea.jpg" alt="Lo que vas a crear" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Doce acontecimientos</li><li><span class="num">2</span>Ficha para el proyector</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-2">
+<h3><span class="paso-n">2</span>Pide el plan en Gemini</h3>
+<p>Di para quién es, qué contenido lleva, qué modos quieres y cómo debe verse. Y los requisitos: un archivo, sin internet, sin datos del alumnado.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Quiero que un agente de programación (Google Antigravity) me construya una línea del tiempo interactiva de la Edad Media para 2.º de ESO, para usarla en la pantalla del aula y que el alumnado practique después. Escríbeme un plan de implementación breve en Markdown, listo para guardarlo como plan.md:
+1. Objetivo y uso en clase.
+2. Contenido: 12 acontecimientos (año, título y explicación de dos frases).
+3. Dos modos: «Explorar» (pulsar cada acontecimiento y leerlo) y «Practicar» (ordenar seis acontecimientos arrastrándolos, con corrección al final).
+4. Estilo visual descrito con detalle: aspecto de pergamino, colores con su código, tipografía legible, tamaños grandes para el proyector.
+5. Pasos de construcción.
+Requisitos: un solo archivo index.html, sin internet, sin librerías externas y sin guardar datos del alumnado.</span></div>
+<figure><a href="img/01_peticion_gemini.jpg" target="_blank"><img src="img/01_peticion_gemini.jpg" alt="Pide el plan en Gemini" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Modos, estilo y pasos</li><li><span class="num">2</span>Un archivo, sin internet, sin datos</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-3">
+<h3><span class="paso-n">3</span>Revisa y descarga el plan</h3>
+<p>Revísalo: si algo no te convence, pide el cambio ahora (aquí no gastas cuota de Antigravity). Pulsa <b>Descargar</b> y guárdalo como plan.md en una carpeta nueva.</p>
+<figure><a href="img/02_plan_gemini.jpg" target="_blank"><img src="img/02_plan_gemini.jpg" alt="Revisa y descarga el plan" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Plan en Markdown</li><li><span class="num">2</span>Doce acontecimientos</li><li><span class="num">3</span>Descargar</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-4">
+<h3><span class="paso-n">4</span>Proyecto nuevo</h3>
+<p>En Antigravity, crea un proyecto con esa carpeta.</p>
+<figure><a href="img/03_proyecto.jpg" target="_blank"><img src="img/03_proyecto.jpg" alt="Proyecto nuevo" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>linea_tiempo</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-5">
+<h3><span class="paso-n">5</span>Baja el esfuerzo a Medium</h3>
+<p>Pulsa el nombre del modelo y elige <b>Medium</b>. Con un plan cerrado, el agente no necesita pensar tanto.</p>
+<figure><a href="img/04_esfuerzo.jpg" target="_blank"><img src="img/04_esfuerzo.jpg" alt="Baja el esfuerzo a Medium" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Nombre del modelo</li><li><span class="num">2</span>Medium</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-6">
+<h3><span class="paso-n">6</span>La petición</h3>
+<p>Escribe @ y elige plan.md. Pide que lo construya sin comprobaciones en el navegador.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Lee @plan.md y constrúyelo. No hagas comprobaciones en el navegador: lo pruebo yo. Cuando termines, dime en tres líneas qué has hecho.</span></div>
+<figure><a href="img/05_peticion.jpg" target="_blank"><img src="img/05_peticion.jpg" alt="La petición" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>@plan.md</li><li><span class="num">2</span>Sin comprobaciones en el navegador</li><li><span class="num">3</span>Medium</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-7">
+<h3><span class="paso-n">7</span>Resultado</h3>
+<p>En un par de minutos te resume lo que ha hecho. Ha cambiado un solo archivo.</p>
+<figure><a href="img/06_resultado.jpg" target="_blank"><img src="img/06_resultado.jpg" alt="Resultado" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Resumen en tres líneas</li><li><span class="num">2</span>1 archivo cambiado</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-8">
+<h3><span class="paso-n">8</span>Pruébalo: Explorar</h3>
+<p>Ábrelo con doble clic. Cada fecha tiene su ficha con una explicación breve, grande para el proyector.</p>
+<figure><a href="img/08_hito.jpg" target="_blank"><img src="img/08_hito.jpg" alt="Pruébalo: Explorar" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Línea del tiempo</li><li><span class="num">2</span>Explicación breve</li><li><span class="num">3</span>Anterior y siguiente</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-9">
+<h3><span class="paso-n">9</span>Pruébalo: Practicar</h3>
+<p>El alumnado ordena seis acontecimientos: puede arrastrar las tarjetas o pulsarlas.</p>
+<figure><a href="img/09_practicar.jpg" target="_blank"><img src="img/09_practicar.jpg" alt="Pruébalo: Practicar" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Tarjetas por colocar</li><li><span class="num">2</span>Casillas del 1 al 6</li><li><span class="num">3</span>Comprobar orden</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-10">
+<h3><span class="paso-n">10</span>La corrección</h3>
+<p>Al comprobar, ve qué ha acertado y qué no, con el año de cada tarjeta.</p>
+<figure><a href="img/11_comprobar.jpg" target="_blank"><img src="img/11_comprobar.jpg" alt="La corrección" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>4 de 6</li><li><span class="num">2</span>Correcto e incorrecto con el año</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-11">
+<h3><span class="paso-n">11</span>Un cambio concreto</h3>
+<p>Pide un solo cambio y añade «no toques nada más».</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Un cambio concreto: en el modo Practicar, cuando una tarjeta esté mal colocada, muestra debajo en qué posición debería ir. No toques nada más.</span></div>
+<figure><a href="img/12_cambio.jpg" target="_blank"><img src="img/12_cambio.jpg" alt="Un cambio concreto" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Un cambio concreto</li><li><span class="num">2</span>No toques nada más</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-12">
+<h3><span class="paso-n">12</span>Cambio hecho</h3>
+<p>Ahora cada tarjeta mal colocada dice en qué posición debería ir.</p>
+<figure><a href="img/14_correccion.jpg" target="_blank"><img src="img/14_correccion.jpg" alt="Cambio hecho" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Debería ir en la posición…</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-13">
+<h3><span class="paso-n">13</span>¿Y la cuota?</h3>
+<p>Después de crear todo esto, la cuota apenas se movió: plan cerrado, esfuerzo Medium y sin comprobaciones del agente.</p>
+<figure><a href="img/15_cuota.jpg" target="_blank"><img src="img/15_cuota.jpg" alt="¿Y la cuota?" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Casi igual</li></ol></figcaption></figure>
+</section></section>
+<section class="caja"><h2>Resumen</h2><ul><li>El plan, en Gemini.</li><li>El esfuerzo, en Medium.</li><li>Las pruebas las haces tú.</li><li>Los cambios, de uno en uno.</li></ul></section>
+
+<section class="caja tarea"><h2>Tarea</h2><p>Crea un recurso o una práctica para tu materia con un plan de Gemini. Pruébalo, pide un cambio concreto y entrega tu plan.md, una captura del resultado y otra de tu cuota.</p></section>
+<nav class="navegacion"><a href="../ag04-ordena-tu-pendrive/index.html">← Ordena tu pendrive para clase</a><a href="../ag06-videos-con-hyperframes/index.html">Vídeos con HyperFrames: instalación y primer vídeo →</a></nav>
+</main>
+<footer class="pie"><p>Recursos con IA: Antigravity · Formación en Centro · Nivel avanzado · <a href="../index.html">Todos los tutoriales</a> · <a href="https://github.com/edutecnoprofe/FormacionRecursosIA/blob/main/LICENSE">Licencia CC BY-NC-ND 4.0</a>. Google Antigravity y Gemini son marcas de Google; este material no está afiliado a Google.</p></footer>
+<script>
+document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard.writeText(b.parentElement.querySelector('.texto').innerText);
+  b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500);
+}));
+</script>
+</body>
+</html>
