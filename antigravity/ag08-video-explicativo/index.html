@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity8 · Avanzada. Tu vídeo explicativo completo</title>
+<meta name="description" content="Gemini prepara y comprueba el guion; Antigravity lo convierte en voz y en un vídeo con HyperFrames; tú lo revisas. Ejemplo: por qué hay estaciones, en menos de un minuto.">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="cabecera">
+<p class="serie"><a href="../index.html">Recursos con IA: Antigravity</a> · Antigravity8 · Avanzada</p>
+<h1>Tu vídeo explicativo completo</h1>
+<p class="entrada">Gemini prepara y comprueba el guion; Antigravity lo convierte en voz y en un vídeo con HyperFrames; tú lo revisas. Ejemplo: por qué hay estaciones, en menos de un minuto.</p>
+</header>
+<main>
+<div class="video"><video controls preload="metadata" poster="poster.jpg" src="video.mp4"></video></div>
+
+<section class="caja"><h2>Objetivo</h2><p>Preparar un guion con Gemini y convertirlo con Antigravity en un vídeo MP4 con voz, escenas sincronizadas y subtítulos.</p></section>
+<section><h2>Ideas clave</h2><div class="conceptos"><div class="concepto"><code>Tres pasos</code><p>Gemini (guion) → Antigravity (voz y vídeo) → tú (revisar).</p></div><div class="concepto"><code>Guion</code><p>Idea central, locución por escenas, qué se ve en cada una y el estilo visual descrito con palabras.</p></div><div class="concepto"><code>Permitir en esta conversación</code><p>La segunda opción de los permisos: no vuelve a preguntar lo mismo y solo vale para este trabajo.</p></div><div class="concepto"><code>Requisito</code><p>Un proyecto con las skills de HyperFrames ya instaladas (vídeo 6).</p></div></div></section>
+<section><h2>Paso a paso</h2><section class="paso" id="paso-1">
+<h3><span class="paso-n">1</span>Lo que vas a crear</h3>
+<p>Un vídeo explicativo con voz, animación y subtítulos.</p>
+<figure><a href="img/uso_explicativo.jpg" target="_blank"><img src="img/uso_explicativo.jpg" alt="Lo que vas a crear" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Subtítulos sincronizados</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-2">
+<h3><span class="paso-n">2</span>El guion, en Gemini</h3>
+<p>Pide el guion: duración, para quién, tema, que compruebe la explicación y qué partes quieres.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Prepárame el guion de un vídeo explicativo de 1 minuto para alumnado de 1.º de ESO: «¿Por qué hay estaciones?». Comprueba que la explicación es correcta (la causa es la inclinación del eje de la Tierra, no la distancia al Sol). Dame, en Markdown y listo para guardar como guion.md: 1) la idea central en una frase; 2) la locución completa, unas 140 palabras, en 5 escenas cortas, con frases sencillas y sin números en cifra; 3) para cada escena, qué se ve en pantalla; 4) el estilo visual descrito con palabras: colores (con códigos), tipografía y tipo de animaciones. No añadas nada más.</span></div>
+<figure><a href="img/01_gemini_peticion.jpg" target="_blank"><img src="img/01_gemini_peticion.jpg" alt="El guion, en Gemini" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Qué vídeo, que lo compruebe y qué partes</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-3">
+<h3><span class="paso-n">3</span>Revisa la respuesta</h3>
+<p>Gemini responde en un bloque Markdown. Revísalo: tú conoces la materia. Si algo no te convence, pide cambios.</p>
+<figure><a href="img/02_gemini_respuesta.jpg" target="_blank"><img src="img/02_gemini_respuesta.jpg" alt="Revisa la respuesta" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Idea central</li><li><span class="num">2</span>Locución y qué se ve</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-4">
+<h3><span class="paso-n">4</span>Descárgalo</h3>
+<p>Pulsa <b>Descargar código</b> y guarda el archivo como <i>guion.md</i> dentro del proyecto de HyperFrames.</p>
+<figure><a href="img/03_gemini_descargar.jpg" target="_blank"><img src="img/03_gemini_descargar.jpg" alt="Descárgalo" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Descargar → guion.md</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-5">
+<h3><span class="paso-n">5</span>Conversación nueva y /hyperframes</h3>
+<p>En el proyecto donde instalaste HyperFrames, abre una conversación nueva. Escribe <b>/hyper</b> y elige <b>hyperframes</b>.</p>
+<figure><a href="img/04_skill.jpg" target="_blank"><img src="img/04_skill.jpg" alt="Conversación nueva y /hyperframes" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Proyecto con HyperFrames</li><li><span class="num">2</span>hyperframes</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-6">
+<h3><span class="paso-n">6</span>La petición del vídeo</h3>
+<p>Que use el guion, que genere la voz y los subtítulos, una escena por escena sincronizada con la voz, y el MP4 con audio.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Usa guion.md (está en este proyecto) para hacer un vídeo explicativo de unos 50 segundos, 1920x1080, en una carpeta nueva llamada estaciones. Primero genera la locución con edge-tts, voz es-ES-ElviraNeural, con las frases de «Locución» del guion, y sus subtítulos VTT. Después haz el vídeo: una escena por cada escena del guion, sincronizada con los tiempos del VTT, con lo que pone «En pantalla» y con el estilo del apartado 4. Pon el audio en el vídeo y renderiza el MP4. No abras la vista previa. Al terminar dime dónde está y cuánto dura.</span></div>
+<figure><a href="img/05_peticion.jpg" target="_blank"><img src="img/05_peticion.jpg" alt="La petición del vídeo" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Guion, voz, escenas sincronizadas y MP4</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-7">
+<h3><span class="paso-n">7</span>Permisos</h3>
+<p>Pide permiso para cada tipo de comando. Aquí puedes elegir <b>Yes, and always allow in this conversation</b>.</p>
+<figure><a href="img/06_permiso_conversacion.jpg" target="_blank"><img src="img/06_permiso_conversacion.jpg" alt="Permisos" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Permitir en esta conversación</li><li><span class="num">2</span>Submit</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-8">
+<h3><span class="paso-n">8</span>Trabajando</h3>
+<p>Ves qué hace en cada momento: escribe las escenas, comprueba el vídeo y saca fotogramas para revisarlo.</p>
+<figure><a href="img/07_trabajando.jpg" target="_blank"><img src="img/07_trabajando.jpg" alt="Trabajando" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Qué hace ahora</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-9">
+<h3><span class="paso-n">9</span>Resultado</h3>
+<p>Unos diez minutos después: el MP4, su duración, la voz, los subtítulos y un archivo por escena por si quieres cambiar algo.</p>
+<figure><a href="img/09_resultado.jpg" target="_blank"><img src="img/09_resultado.jpg" alt="Resultado" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>El MP4</li><li><span class="num">2</span>38 segundos</li><li><span class="num">3</span>Un archivo por escena</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-10">
+<h3><span class="paso-n">10</span>El vídeo</h3>
+<p>La idea equivocada, el eje inclinado, y verano e invierno según cómo llegan los rayos. Míralo entero y comprueba que lo que se ve coincide con lo que se dice.</p>
+<figure><a href="img/12_video_verano.jpg" target="_blank"><img src="img/12_video_verano.jpg" alt="El vídeo" loading="lazy"></a><figcaption><ol class="marcas"></ol></figcaption></figure>
+</section><section class="paso" id="paso-11">
+<h3><span class="paso-n">11</span>¿Y la cuota?</h3>
+<p>El vídeo completo gastó unos cuatro puntos de la semana. Lo que más ayuda es llegar con el guion hecho.</p>
+<figure><a href="img/14_cuota.jpg" target="_blank"><img src="img/14_cuota.jpg" alt="¿Y la cuota?" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>96 %</li></ol></figcaption></figure>
+</section></section>
+<section class="caja"><h2>Resumen</h2><ul><li>Guion en Gemini, revisado por ti.</li><li>Descárgalo dentro del proyecto.</li><li>Skill hyperframes y una petición clara.</li><li>Revisa el vídeo antes de usarlo.</li></ul></section>
+<section><h2>Si algo falla</h2><ul class="errores"><li><b>La animación no coincide con lo que se dice.</b> Pídelo en la misma conversación, escena por escena: «en la escena 3, el eje debe…».</li><li><b>El vídeo dura más o menos de lo esperado.</b> La duración la marca la voz. Acorta o alarga la locución del guion.</li></ul></section>
+<section class="caja tarea"><h2>Tarea</h2><p>Prepara con Gemini el guion de un vídeo de un minuto para explicar una idea de tu materia y conviértelo en vídeo con Antigravity. Entrega el MP4, el guion y la petición que usaste.</p></section>
+<nav class="navegacion"><a href="../ag07-voz-gratuita/index.html">← Una voz gratuita para tus vídeos</a><a href="../ag09-tutorial-con-capturas/index.html">Tutoriales con capturas paso a paso →</a></nav>
+</main>
+<footer class="pie"><p>Recursos con IA: Antigravity · Formación en Centro · Nivel avanzado · <a href="../index.html">Todos los tutoriales</a> · <a href="https://github.com/edutecnoprofe/FormacionRecursosIA/blob/main/LICENSE">Licencia CC BY-NC-ND 4.0</a>. Google Antigravity y Gemini son marcas de Google; este material no está afiliado a Google.</p></footer>
+<script>
+document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard.writeText(b.parentElement.querySelector('.texto').innerText);
+  b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500);
+}));
+</script>
+</body>
+</html>
