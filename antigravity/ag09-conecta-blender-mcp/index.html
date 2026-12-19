@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity9 · Avanzada. Conecta Antigravity con Blender (MCP)</title>
+<meta name="description" content="Con un servidor MCP, Antigravity maneja Blender por ti: pides con palabras una maqueta 3D de las estaciones y obtienes una imagen y un vídeo con la cámara dando la vuelta.">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="cabecera">
+<p class="serie"><a href="../index.html">Recursos con IA: Antigravity</a> · Antigravity9 · Avanzada</p>
+<h1>Conecta Antigravity con Blender (MCP)</h1>
+<p class="entrada">Con un servidor MCP, Antigravity maneja Blender por ti: pides con palabras una maqueta 3D de las estaciones y obtienes una imagen y un vídeo con la cámara dando la vuelta.</p>
+</header>
+<main>
+<div class="video"><video controls preload="metadata" poster="poster.jpg" src="video.mp4"></video></div>
+<div class="aviso">Cada servidor MCP es un programa con acceso a tu ordenador: instala solo los oficiales o revisados y lee cada permiso. Y nunca abras como proyecto una carpeta con datos personales: ni tuyos, ni de tu alumnado, ni de tus compañeros.</div>
+<section class="caja"><h2>Objetivo</h2><p>Conectar Antigravity con Blender mediante MCP y crear una maqueta 3D con una petición.</p></section>
+<section><h2>Ideas clave</h2><div class="conceptos"><div class="concepto"><code>MCP</code><p>Un «enchufe»: un programa ofrece a Antigravity una lista de herramientas y el agente las usa por ti.</p></div><div class="concepto"><code>Extensión MCP de Blender</code><p>De Blender Lab. En Blender: Preferencias → Get Extensions → MCP. Arranca un servidor que queda escuchando.</p></div><div class="concepto"><code>mcp_config.json</code><p>El archivo donde Antigravity lee sus servidores MCP: nombre, programa que lo arranca y sus opciones. Tras cambiarlo, cierra Antigravity del todo y vuelve a abrirlo.</p></div><div class="concepto"><code>Ejecutar código</code><p>El permiso más delicado: el código que manda a Blender podría hacer cualquier cosa en tu equipo. Míralo antes de aceptar.</p></div><div class="concepto"><code>Cuota</code><p>Manejar Blender gasta bastante más que una tarea sencilla: unos once puntos de la cuota semanal.</p></div></div></section>
+<section><h2>Configuración (mcp_config.json)</h2><p>En Antigravity, el archivo está en la carpeta de tu usuario: <code>.gemini/config/mcp_config.json</code>. Si ya tiene otros servidores, añade solo el bloque de este dentro de <code>mcpServers</code>.</p><div class="peticion"><span class="rotulo">mcp_config.json</span><button class="copiar" type="button">Copiar</button><span class="texto" style="white-space:pre;font-family:monospace;overflow-x:auto;display:block">{
+  &quot;mcpServers&quot;: {
+    &quot;blender&quot;: {
+      &quot;command&quot;: &quot;uvx&quot;,
+      &quot;args&quot;: [&quot;--from&quot;, &quot;git+https://projects.blender.org/lab/blender_mcp.git&quot;, &quot;blender-mcp&quot;]
+    }
+  }
+}</span></div></section>
+<section><h2>Paso a paso</h2><section class="paso" id="paso-1">
+<h3><span class="paso-n">1</span>Lo que vas a crear</h3>
+<p>Una imagen para tu presentación y un vídeo de ocho segundos con la cámara dando la vuelta a la maqueta.</p>
+<figure><a href="img/uso_estaciones.jpg" target="_blank"><img src="img/uso_estaciones.jpg" alt="Lo que vas a crear" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>estaciones.png</li><li><span class="num">2</span>estaciones.mp4</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-2">
+<h3><span class="paso-n">2</span>La extensión en Blender</h3>
+<p>En Blender, <b>Edit → Preferences → Get Extensions</b>: busca <i>MCP</i> (Blender Lab) e instálala.</p>
+<figure><a href="img/01_extension.jpg" target="_blank"><img src="img/01_extension.jpg" alt="La extensión en Blender" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Extensión MCP</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-3">
+<h3><span class="paso-n">3</span>El servidor escucha</h3>
+<p>En <b>Add-ons → MCP</b> verás <i>Server is running</i>. Deja Blender abierto.</p>
+<figure><a href="img/02_servidor.jpg" target="_blank"><img src="img/02_servidor.jpg" alt="El servidor escucha" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Server is running</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-4">
+<h3><span class="paso-n">4</span>El enchufe en Antigravity</h3>
+<p>Añade el servidor al archivo <code>mcp_config.json</code> (ver el recuadro de configuración de arriba). Cierra Antigravity del todo y vuelve a abrirlo.</p>
+<figure><a href="img/config_blender.jpg" target="_blank"><img src="img/config_blender.jpg" alt="El enchufe en Antigravity" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Nombre</li><li><span class="num">2</span>Programa</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-5">
+<h3><span class="paso-n">5</span>Plugins</h3>
+<p>En <b>Plugins</b> hay conectores ya preparados, por ejemplo los de Google. Para Blender usamos el archivo.</p>
+<figure><a href="img/03_plugins.jpg" target="_blank"><img src="img/03_plugins.jpg" alt="Plugins" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Customizations</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-6">
+<h3><span class="paso-n">6</span>Carpeta de práctica</h3>
+<p>Proyecto nuevo con una carpeta vacía, sin datos personales.</p>
+<figure><a href="img/04_proyecto.jpg" target="_blank"><img src="img/04_proyecto.jpg" alt="Carpeta de práctica" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>maqueta_blender</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-7">
+<h3><span class="paso-n">7</span>La petición</h3>
+<p>Qué quieres, con detalle, y que antes de empezar diga qué va a hacer.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Usa el MCP de Blender, que ya está abierto. En la escena, borra el cubo y crea una maqueta sencilla para explicar las estaciones: un Sol amarillo que brille en el centro y la Tierra en cuatro posiciones de su órbita (los dos solsticios y los dos equinoccios), siempre con el eje inclinado 23,4 grados hacia el mismo lado. Añade una órbita como anillo fino, una etiqueta de texto 3D junto a cada Tierra con la estación del hemisferio norte, colores sencillos y una cámara desde arriba en diagonal que lo vea todo. Antes de empezar, dime qué vas a hacer. Al terminar, guarda el archivo como estaciones.blend en esta carpeta y renderiza una imagen estaciones.png.</span></div>
+<figure><a href="img/05_peticion.jpg" target="_blank"><img src="img/05_peticion.jpg" alt="La petición" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>La petición</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-8">
+<h3><span class="paso-n">8</span>Primer permiso</h3>
+<p>Mirar qué hay en la escena. <b>Solo esta vez</b>.</p>
+<figure><a href="img/06_permiso_mcp.jpg" target="_blank"><img src="img/06_permiso_mcp.jpg" alt="Primer permiso" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>blender / get_objects_summary</li><li><span class="num">2</span>Solo esta vez</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-9">
+<h3><span class="paso-n">9</span>El plan</h3>
+<p>Revisa lo importante: el eje apunta siempre hacia el mismo lado. Si está bien, responde «Sí, adelante.»</p>
+<figure><a href="img/07_plan.jpg" target="_blank"><img src="img/07_plan.jpg" alt="El plan" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>El plan</li><li><span class="num">2</span>Las cuatro posiciones</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-10">
+<h3><span class="paso-n">10</span>Permiso para ejecutar código</h3>
+<p>El más delicado: mira el código y acepta <b>en esta conversación</b>.</p>
+<figure><a href="img/08_permiso_codigo.jpg" target="_blank"><img src="img/08_permiso_codigo.jpg" alt="Permiso para ejecutar código" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Código para Blender</li><li><span class="num">2</span>En esta conversación</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-11">
+<h3><span class="paso-n">11</span>Resultado</h3>
+<p>Te cuenta qué ha creado y dónde ha guardado el archivo y la imagen.</p>
+<figure><a href="img/09_resultado.jpg" target="_blank"><img src="img/09_resultado.jpg" alt="Resultado" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Lo creado</li><li><span class="num">2</span>Archivos</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-12">
+<h3><span class="paso-n">12</span>En Blender</h3>
+<p>El Sol, la órbita y las cuatro Tierras con su estación.</p>
+<figure><a href="img/10_blender.jpg" target="_blank"><img src="img/10_blender.jpg" alt="En Blender" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>La maqueta</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-13">
+<h3><span class="paso-n">13</span>Pide cambios</h3>
+<p>Revisa siempre el resultado y pide los cambios con palabras.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Queda bien. Dos cambios: la etiqueta Invierno se sale por la derecha, así que aleja un poco la cámara y haz que el Sol brille más. Después anima la cámara para que dé una vuelta completa alrededor de la maqueta en 8 segundos y renderiza ese vídeo como estaciones.mp4 en esta carpeta.</span></div>
+<figure><a href="img/11_peticion_cambios.jpg" target="_blank"><img src="img/11_peticion_cambios.jpg" alt="Pide cambios" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Segunda petición</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-14">
+<h3><span class="paso-n">14</span>Vídeo hecho</h3>
+<p>Cámara más lejos, Sol más brillante y el vídeo de ocho segundos en la carpeta.</p>
+<figure><a href="img/12_resultado_video.jpg" target="_blank"><img src="img/12_resultado_video.jpg" alt="Vídeo hecho" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Cambios</li><li><span class="num">2</span>estaciones.mp4</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-15">
+<h3><span class="paso-n">15</span>¿Y la cuota?</h3>
+<p>Unos once puntos de la semana: manejar Blender gasta más que una tarea sencilla.</p>
+<figure><a href="img/13_cuota.jpg" target="_blank"><img src="img/13_cuota.jpg" alt="¿Y la cuota?" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>32 %</li></ol></figcaption></figure>
+</section></section>
+<section class="caja"><h2>Resumen</h2><ul><li>La extensión MCP en Blender.</li><li>El enchufe en mcp_config.json.</li><li>Una carpeta de práctica, sin datos personales.</li><li>Lee cada permiso, sobre todo el de ejecutar código.</li></ul></section>
+<section><h2>Si algo falla</h2><ul class="errores"><li><b>Antigravity no ve las herramientas de Blender.</b> Comprueba que Blender está abierto con <i>Server is running</i> y reinicia Antigravity del todo después de cambiar <code>mcp_config.json</code>.</li><li><b>Falta <code>uvx</code>.</b> Instala <b>uv</b> desde su página oficial (astral.sh/uv) y vuelve a abrir Antigravity.</li><li><b>Algo sale mal en la escena.</b> Díselo en la misma conversación, o pídele que lo deshaga.</li></ul></section>
+<section class="caja tarea"><h2>Tarea</h2><p>Pide a Antigravity una maqueta 3D en Blender de un tema tuyo, por ejemplo una célula, un átomo o un monumento. Entrega la imagen, el vídeo y la petición que usaste.</p></section>
+<nav class="navegacion"><a href="../ag08-tutorial-con-capturas/index.html">← Tutoriales con capturas paso a paso</a><a href="../ag10-disena-solidcraft-mcp/index.html">Diseña e imprime en 3D con SolidCraft (MCP) →</a></nav>
+</main>
+<footer class="pie"><p>Recursos con IA: Antigravity · Formación en Centro · Nivel avanzado · <a href="../index.html">Todos los tutoriales</a> · <a href="https://github.com/edutecnoprofe/FormacionRecursosIA/blob/main/LICENSE">Licencia CC BY-NC-ND 4.0</a>. Google Antigravity y Gemini son marcas de Google; este material no está afiliado a Google.</p></footer>
+<script>
+document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard.writeText(b.parentElement.querySelector('.texto').innerText);
+  b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500);
+}));
+</script>
+</body>
+</html>

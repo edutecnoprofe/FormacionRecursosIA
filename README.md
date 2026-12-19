@@ -16,6 +16,8 @@ Web: https://edutecnoprofe.github.io/FormacionRecursosIA/
   6. Una voz gratuita para tus vídeos
   7. Tu vídeo explicativo completo
   8. Tutoriales con capturas paso a paso
+  9. Conecta Antigravity con Blender (MCP)
+  10. Diseña e imprime en 3D con SolidCraft (MCP)
 
 - **Lifehacks con Antigravity** (nivel avanzado) · `lifehacks/`
   1. Ordena tu pendrive para clase
