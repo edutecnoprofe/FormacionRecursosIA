@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifehack2 · Avanzada. Limpia tu Android TV (o un móvil o tablet viejo)</title>
+<meta name="description" content="Informe de todas las aplicaciones de tu tele con Google TV, desactivar lo que sobra sin desinstalar nada y volver atrás si algo falla. Desde el ordenador, por wifi.">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="cabecera">
+<p class="serie"><a href="../index.html">Lifehacks con Antigravity</a> · Lifehack2 · Avanzada</p>
+<h1>Limpia tu Android TV (o un móvil o tablet viejo)</h1>
+<p class="entrada">Informe de todas las aplicaciones de tu tele con Google TV, desactivar lo que sobra sin desinstalar nada y volver atrás si algo falla. Desde el ordenador, por wifi.</p>
+</header>
+<main>
+<div class="video"><video controls preload="metadata" poster="poster.jpg" src="video.mp4"></video></div>
+<div class="aviso"><b>Norma sin excepciones:</b> nunca des acceso a Antigravity a una carpeta con datos personales de nadie: ni tuyos, ni de tus alumnos, ni de tus compañeros. Nada de listas de clase, notas, fotos o informes. Trabaja siempre en carpetas de práctica, con materiales que podrías enseñar a cualquiera. Con un móvil o una tableta: que sea un aparato viejo, restablecido, sin tus fotos ni tus cuentas. Y apaga la depuración al terminar: mientras está encendida, cualquiera en tu wifi podría intentar conectarse.</div>
+<section class="caja"><h2>Objetivo</h2><p>Conectar Antigravity a un aparato Android por depuración inalámbrica, obtener un informe en tres grupos sin cambiar nada y desactivar solo lo elegido, de forma reversible.</p></section>
+<section><h2>Ideas clave</h2><div class="conceptos"><div class="concepto"><code>Depuración inalámbrica</code><p>Una opción para técnicos de Android. Con ella, el ordenador habla con el aparato por la wifi mediante la herramienta <i>adb</i>.</p></div><div class="concepto"><code>Desactivar, no desinstalar</code><p>Una aplicación desactivada deja de funcionar pero sigue ahí: se reactiva con una orden. Es reversible.</p></div><div class="concepto"><code>Tres grupos</code><p>Sin riesgo, dudosas y no tocar. Solo actúas sobre el primero, y las aplicaciones que instalaste tú las decides tú.</p></div></div></section>
+<section><h2>Paso a paso</h2><section class="paso" id="paso-1">
+<h3><span class="paso-n">1</span>Lo que vas a conseguir</h3>
+<p>La tele controlada desde el ordenador: informe, cinco paquetes desactivados y la depuración apagada al terminar.</p>
+<figure><a href="img/uso_tv.jpg" target="_blank"><img src="img/uso_tv.jpg" alt="Lo que vas a conseguir" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Depuración inalámbrica en la tele</li><li><span class="num">2</span>Lo que se hizo</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-2">
+<h3><span class="paso-n">2</span>Activa la depuración en la tele</h3>
+<p>Ajustes › Sistema › Información: pulsa siete veces sobre <b>Compilación del SO</b> para ver las opciones de desarrollador. Dentro, <b>Depuración inalámbrica</b> › <b>Habilitado</b>.</p>
+<figure><a href="img/tv_02_depuracion.jpg" target="_blank"><img src="img/tv_02_depuracion.jpg" alt="Activa la depuración en la tele" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Habilitado</li><li><span class="num">2</span>Emparejar con código</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-3">
+<h3><span class="paso-n">3</span>Empareja el ordenador</h3>
+<p>La tele muestra un código de seis cifras, su IP y su puerto. Pásaselos a Antigravity: «empareja con adb pair IP:puerto código». Solo hace falta la primera vez.</p>
+<figure><a href="img/tv_03_emparejar.jpg" target="_blank"><img src="img/tv_03_emparejar.jpg" alt="Empareja el ordenador" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Código de vinculación</li><li><span class="num">2</span>IP y puerto</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-4">
+<h3><span class="paso-n">4</span>La petición: informe sin cambios</h3>
+<p>Qué aparato es, informe de todas las aplicaciones en tres grupos, <b>no cambiar nada todavía</b> y un archivo para deshacer.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Tengo un Chromecast con Google TV en la misma wifi, con la depuración inalámbrica activada y ya emparejado con este ordenador (adb está instalado). Conéctate con adb y hazme un informe de todas las aplicaciones: las que instalé yo y las que vienen de fábrica, con lo que hace cada una. Clasifícalas en tres grupos: se pueden desactivar sin riesgo, dudosas y no tocar. No cambies nada todavía. Guarda el informe en informe_tv.md y prepara también un archivo con los comandos para deshacer cada cambio.</span></div>
+<figure><a href="img/02_peticion.jpg" target="_blank"><img src="img/02_peticion.jpg" alt="La petición: informe sin cambios" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Informe primero, sin cambios</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-5">
+<h3><span class="paso-n">5</span>Permisos de uno en uno</h3>
+<p>Cada orden a la tele pide permiso. Elige siempre <b>Yes, allow this time</b>: ves cada cosa antes de que la haga.</p>
+<figure><a href="img/03_permiso.jpg" target="_blank"><img src="img/03_permiso.jpg" alt="Permisos de uno en uno" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Solo esta vez</li><li><span class="num">2</span>Submit</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-6">
+<h3><span class="paso-n">6</span>El informe</h3>
+<p>12 aplicaciones instaladas por el usuario y 120 del sistema, clasificadas, con avisos útiles (por ejemplo, dos versiones de la misma aplicación). Léelo con calma.</p>
+<figure><a href="img/04_informe.jpg" target="_blank"><img src="img/04_informe.jpg" alt="El informe" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Informe y archivo para deshacer</li><li><span class="num">2</span>Hallazgos</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-7">
+<h3><span class="paso-n">7</span>Desactiva solo lo elegido</h3>
+<p>Nombra exactamente los paquetes. Pide desactivar, no desinstalar, y una comprobación de que la tele sigue funcionando.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Bien. No toques mis aplicaciones. Desactiva para el usuario, sin desinstalar, solo estos cinco del grupo verde que siguen activos: com.android.cameraextensions, com.android.wallpaperbackup, com.google.android.healthconnect.controller, com.google.android.health.connect.backuprestore y android.autoinstalls.config.google.gtvpai. Después comprueba que han quedado desactivados, abre YouTube en la tele para ver que todo sigue funcionando y vuelve a la pantalla de inicio.</span></div>
+<figure><a href="img/05_peticion_desactivar.jpg" target="_blank"><img src="img/05_peticion_desactivar.jpg" alt="Desactiva solo lo elegido" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Solo estos cinco, sin desinstalar</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-8">
+<h3><span class="paso-n">8</span>Desactivadas y comprobadas</h3>
+<p>Los cinco quedan como <i>disabled-user</i>. YouTube abre y la tele vuelve al inicio. Si algo fallara, <code>pm enable</code> los reactiva (está en el archivo para deshacer).</p>
+<figure><a href="img/07_resultado.jpg" target="_blank"><img src="img/07_resultado.jpg" alt="Desactivadas y comprobadas" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Desactivados</li><li><span class="num">2</span>La tele sigue funcionando</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-9">
+<h3><span class="paso-n">9</span>Apaga la depuración</h3>
+<p>No te lo saltes. Pídeselo a Antigravity o hazlo en los ajustes de la tele.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Perfecto. Para terminar, apaga la depuración inalámbrica del Chromecast para que nadie más pueda conectarse.</span></div>
+<figure><a href="img/09_apagado.jpg" target="_blank"><img src="img/09_apagado.jpg" alt="Apaga la depuración" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Depuración apagada</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-10">
+<h3><span class="paso-n">10</span>¿Y la cuota?</h3>
+<p>Muy poca: cada orden a la tele es rápida. Esta cifra es tras los cuatro lifehacks seguidos.</p>
+<figure><a href="img/10_cuota.jpg" target="_blank"><img src="img/10_cuota.jpg" alt="¿Y la cuota?" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Cuota semanal</li></ol></figcaption></figure>
+</section></section>
+<section class="caja"><h2>Resumen</h2><ul><li>Depuración habilitada y emparejada.</li><li>Primero el informe, sin cambiar nada.</li><li>Desactivar en vez de borrar.</li><li>Permisos de uno en uno.</li><li>Apaga la depuración al terminar.</li></ul></section>
+<section><h2>Si algo falla</h2><ul class="errores"><li><b>No sale «Depuración inalámbrica».</b> En algunas teles solo está «Depuración USB»: actívala y pide a Antigravity que se conecte con adb connect IP:5555; acepta el aviso en la tele.</li><li><b>La tele no responde.</b> Comprueba que está encendida (no en reposo) y en la misma wifi. El puerto cambia al reiniciar: mira el nuevo en la tele.</li><li><b>Algo dejó de funcionar.</b> Pide «reactiva el paquete X» o usa el archivo para deshacer: pm enable X.</li></ul></section>
+<section class="caja tarea"><h2>Tarea</h2><p>Con una tele, un móvil o una tableta Android (sin datos personales), pide el informe de aplicaciones. Entrega el informe y la lista de lo que decidiste desactivar. Si no tienes ningún aparato, entrega la petición que usarías.</p></section>
+<nav class="navegacion"><a href="../lh01-ordena-tu-pendrive/index.html">← Ordena tu pendrive para clase</a><a href="../lh03-comprime-videos/index.html">Comprime vídeos para Classroom →</a></nav>
+</main>
+<footer class="pie"><p>Lifehacks con Antigravity · Formación en Centro · Nivel avanzado · <a href="../index.html">Todos los tutoriales</a> · <a href="https://github.com/edutecnoprofe/FormacionRecursosIA/blob/main/LICENSE">Licencia CC BY-NC-ND 4.0</a>. Google Antigravity y Gemini son marcas de Google; este material no está afiliado a Google.</p></footer>
+<script>
+document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard.writeText(b.parentElement.querySelector('.texto').innerText);
+  b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500);
+}));
+</script>
+</body>
+</html>

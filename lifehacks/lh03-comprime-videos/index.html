@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifehack3 · Avanzada. Comprime vídeos para Classroom</title>
+<meta name="description" content="Los vídeos del móvil, de cientos de megas a unos pocos, a 720p y sin perder calidad visible. También recortar un fragmento y sacar el audio en MP3.">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="cabecera">
+<p class="serie"><a href="../index.html">Lifehacks con Antigravity</a> · Lifehack3 · Avanzada</p>
+<h1>Comprime vídeos para Classroom</h1>
+<p class="entrada">Los vídeos del móvil, de cientos de megas a unos pocos, a 720p y sin perder calidad visible. También recortar un fragmento y sacar el audio en MP3.</p>
+</header>
+<main>
+<div class="video"><video controls preload="metadata" poster="poster.jpg" src="video.mp4"></video></div>
+<div class="aviso"><b>Norma sin excepciones:</b> nunca des acceso a Antigravity a una carpeta con datos personales de nadie: ni tuyos, ni de tus alumnos, ni de tus compañeros. Nada de listas de clase, notas, fotos o informes. Trabaja siempre en carpetas de práctica, con materiales que podrías enseñar a cualquiera. Nada de vídeos donde salga tu alumnado: practica con vídeos tuyos sin personas.</div>
+<section class="caja"><h2>Objetivo</h2><p>Comprimir en lote vídeos con FFmpeg desde Antigravity, comparar antes y después, y hacer recortes y extracciones de audio sin programas de pago.</p></section>
+<section><h2>Ideas clave</h2><div class="conceptos"><div class="concepto"><code>FFmpeg</code><p>Herramienta gratuita que convierte, comprime y recorta vídeo y audio. Si no la tienes, pide a Antigravity que la instale.</p></div><div class="concepto"><code>720p</code><p>1280×720 píxeles: se ve bien en la pantalla de clase y ocupa mucho menos que el 1080p del móvil.</p></div><div class="concepto"><code>Originales aparte</code><p>Los comprimidos van a otra carpeta. Borra los originales solo cuando hayas visto los nuevos.</p></div></div></section>
+<section><h2>Paso a paso</h2><section class="paso" id="paso-1">
+<h3><span class="paso-n">1</span>Lo que vas a conseguir</h3>
+<p>El mismo vídeo: 437 MB del móvil frente a 5,5 MB comprimido.</p>
+<figure><a href="img/uso_comprimir.jpg" target="_blank"><img src="img/uso_comprimir.jpg" alt="Lo que vas a conseguir" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Original: 437 MB</li><li><span class="num">2</span>Comprimido: 5,5 MB</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-2">
+<h3><span class="paso-n">2</span>Proyecto con la carpeta</h3>
+<p>Pon los vídeos en una subcarpeta <i>originales</i> y abre la carpeta como proyecto.</p>
+<figure><a href="img/01_proyecto.jpg" target="_blank"><img src="img/01_proyecto.jpg" alt="Proyecto con la carpeta" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Carpeta del proyecto</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-3">
+<h3><span class="paso-n">3</span>La petición</h3>
+<p>Tres partes: datos de cada vídeo, comprimir a 720p en otra carpeta y una tabla antes/después. Sin tocar los originales.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">En la carpeta originales tengo tres vídeos grabados con el móvil y son demasiado grandes para subirlos a Classroom. Primero dime cuánto ocupa cada uno, cuánto dura y qué resolución tiene. Después comprímelos con FFmpeg a 720p, que se vean bien y ocupen lo menos posible, y guárdalos en una carpeta nueva llamada comprimidos. No toques los originales. Al final enséñame una tabla con el antes y el después.</span></div>
+<figure><a href="img/02_peticion.jpg" target="_blank"><img src="img/02_peticion.jpg" alt="La petición" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Medir, comprimir, comparar</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-4">
+<h3><span class="paso-n">4</span>Permisos</h3>
+<p>Leer los datos y comprimir ocurren en tu ordenador: aquí puedes elegir <b>Yes, and always allow in this conversation</b>.</p>
+<figure><a href="img/04_permiso_comprimir.jpg" target="_blank"><img src="img/04_permiso_comprimir.jpg" alt="Permisos" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>En esta conversación</li><li><span class="num">2</span>Submit</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-5">
+<h3><span class="paso-n">5</span>La tabla</h3>
+<p>693 MB → 11 MB: casi un 98 % menos.</p>
+<figure><a href="img/05_resultado.jpg" target="_blank"><img src="img/05_resultado.jpg" alt="La tabla" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Antes y después</li><li><span class="num">2</span>Total</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-6">
+<h3><span class="paso-n">6</span>Recortar y sacar el audio</h3>
+<p>En la misma conversación: un fragmento del segundo 10 al 40 y el audio de otro vídeo en MP3.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">Perfecto. Ahora del primer vídeo comprimido recorta solo del segundo 10 al 40 y guárdalo como fragmento.mp4. Y del segundo vídeo saca solo el audio en MP3. Ponlo todo en la carpeta comprimidos.</span></div>
+<figure><a href="img/06_peticion_recorte.jpg" target="_blank"><img src="img/06_peticion_recorte.jpg" alt="Recortar y sacar el audio" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Fragmento y MP3</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-7">
+<h3><span class="paso-n">7</span>Resultado</h3>
+<p>Fragmento de 30 s (1,8 MB) y el MP3 (513 KB). Míralos antes de borrar nada.</p>
+<figure><a href="img/07_resultado_recorte.jpg" target="_blank"><img src="img/07_resultado_recorte.jpg" alt="Resultado" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>fragmento.mp4 y MP3</li></ol></figcaption></figure>
+</section></section>
+<section class="caja"><h2>Resumen</h2><ul><li>Una carpeta con los originales.</li><li>Pide primero los datos.</li><li>Comprime a 720p en otra carpeta.</li><li>Compara con una tabla y mira el resultado.</li></ul></section>
+<section><h2>Si algo falla</h2><ul class="errores"><li><b>Dice que no encuentra ffmpeg.</b> Pide «instala FFmpeg con winget» y abre una conversación nueva al terminar.</li><li><b>Se ve borroso.</b> Pide «un poco más de calidad» (por ejemplo, crf 23 en vez de 26).</li></ul></section>
+<section class="caja tarea"><h2>Tarea</h2><p>Comprime un vídeo tuyo en el que no salga alumnado. Entrega la tabla del antes y el después.</p></section>
+<nav class="navegacion"><a href="../lh02-limpia-tu-android-tv/index.html">← Limpia tu Android TV (o un móvil o tablet viejo)</a><a href="../lh04-gestion-de-pdf/index.html">Gestión de PDF sin webs dudosas →</a></nav>
+</main>
+<footer class="pie"><p>Lifehacks con Antigravity · Formación en Centro · Nivel avanzado · <a href="../index.html">Todos los tutoriales</a> · <a href="https://github.com/edutecnoprofe/FormacionRecursosIA/blob/main/LICENSE">Licencia CC BY-NC-ND 4.0</a>. Google Antigravity y Gemini son marcas de Google; este material no está afiliado a Google.</p></footer>
+<script>
+document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard.writeText(b.parentElement.querySelector('.texto').innerText);
+  b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500);
+}));
+</script>
+</body>
+</html>

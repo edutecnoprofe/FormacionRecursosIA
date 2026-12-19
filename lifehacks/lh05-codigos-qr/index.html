@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifehack5 · Avanzada. Códigos QR en lote</title>
+<meta name="description" content="Una lista de enlaces se convierte en una hoja A4 para imprimir, con un código QR y su título por enlace, comprobados uno a uno.">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header class="cabecera">
+<p class="serie"><a href="../index.html">Lifehacks con Antigravity</a> · Lifehack5 · Avanzada</p>
+<h1>Códigos QR en lote</h1>
+<p class="entrada">Una lista de enlaces se convierte en una hoja A4 para imprimir, con un código QR y su título por enlace, comprobados uno a uno.</p>
+</header>
+<main>
+<div class="video"><video controls preload="metadata" poster="poster.jpg" src="video.mp4"></video></div>
+
+<section class="caja"><h2>Objetivo</h2><p>Generar con Antigravity una hoja imprimible de códigos QR a partir de una lista de enlaces y verificar que cada código lleva a su enlace.</p></section>
+<section><h2>Ideas clave</h2><div class="conceptos"><div class="concepto"><code>En tu ordenador</code><p>Los QR se crean en local: sin publicidad, sin servidores intermedios y sin caducidad.</p></div><div class="concepto"><code>Comprobación</code><p>El agente lee cada QR con otra librería y lo compara con su enlace.</p></div><div class="concepto"><code>Pruébalo tú</code><p>Antes de imprimir, escanea dos o tres con tu móvil.</p></div></div></section>
+<section><h2>Paso a paso</h2><section class="paso" id="paso-1">
+<h3><span class="paso-n">1</span>Lo que vas a conseguir</h3>
+<p>Una hoja A4 con ocho códigos, cada uno con su título.</p>
+<figure><a href="img/uso_qr.jpg" target="_blank"><img src="img/uso_qr.jpg" alt="Lo que vas a conseguir" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Hoja A4 con los QR</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-2">
+<h3><span class="paso-n">2</span>La petición</h3>
+<p>Un archivo enlaces.txt con un enlace por línea y su título. La petición pide la hoja, las imágenes y la comprobación.</p><div class="peticion"><span class="rotulo">Petición usada</span><button class="copiar" type="button">Copiar</button><span class="texto">En enlaces.txt tengo los enlaces de los tutoriales de la unidad. Hazme una hoja A4 en PDF lista para imprimir con un código QR por cada enlace y su título debajo, bien grandes para escanearlos con el móvil desde el pupitre. Guarda también cada QR como imagen PNG en una carpeta qr. Al terminar, lee tú cada QR que has creado y comprueba que lleva exactamente a su enlace; dime si alguno falla.</span></div>
+<figure><a href="img/02_peticion.jpg" target="_blank"><img src="img/02_peticion.jpg" alt="La petición" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Hoja, PNG y comprobación</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-3">
+<h3><span class="paso-n">3</span>Permiso para instalar</h3>
+<p>Dos librerías: una crea los QR y otra los lee. <b>Yes, and always allow in this conversation</b>.</p>
+<figure><a href="img/03_permiso.jpg" target="_blank"><img src="img/03_permiso.jpg" alt="Permiso para instalar" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>En esta conversación</li><li><span class="num">2</span>Submit</li></ol></figcaption></figure>
+</section><section class="paso" id="paso-4">
+<h3><span class="paso-n">4</span>Resultado y comprobación</h3>
+<p>El PDF, las ocho imágenes y ningún código falla.</p>
+<figure><a href="img/05_resultado.jpg" target="_blank"><img src="img/05_resultado.jpg" alt="Resultado y comprobación" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Hoja A4 en PDF</li><li><span class="num">2</span>Ocho imágenes PNG</li><li><span class="num">3</span>Ninguno falla</li></ol></figcaption></figure>
+</section></section>
+<section class="caja"><h2>Resumen</h2><ul><li>Un archivo con los enlaces.</li><li>Una petición con el formato de la hoja.</li><li>Que compruebe cada código.</li><li>Prueba dos o tres con tu móvil.</li></ul></section>
+
+<section class="caja tarea"><h2>Tarea</h2><p>Haz la hoja de códigos QR de una unidad tuya, con al menos cuatro enlaces. Entrega el PDF y la petición.</p></section>
+<nav class="navegacion"><a href="../lh04-gestion-de-pdf/index.html">← Gestión de PDF sin webs dudosas</a><span></span></nav>
+</main>
+<footer class="pie"><p>Lifehacks con Antigravity · Formación en Centro · Nivel avanzado · <a href="../index.html">Todos los tutoriales</a> · <a href="https://github.com/edutecnoprofe/FormacionRecursosIA/blob/main/LICENSE">Licencia CC BY-NC-ND 4.0</a>. Google Antigravity y Gemini son marcas de Google; este material no está afiliado a Google.</p></footer>
+<script>
+document.querySelectorAll('.copiar').forEach(b => b.addEventListener('click', () => {
+  navigator.clipboard.writeText(b.parentElement.querySelector('.texto').innerText);
+  b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500);
+}));
+</script>
+</body>
+</html>

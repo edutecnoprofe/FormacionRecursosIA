@@ -11,9 +11,18 @@ Web: https://edutecnoprofe.github.io/FormacionRecursosIA/
   1. Qué es Antigravity y cómo empezar
   2. Cuida tu cuota
   3. Primero Gemini, después Antigravity
-  4. Ordena tu pendrive para clase
-  5. Crea un recurso o una práctica
-  6. Vídeos con HyperFrames: instalación y primer vídeo
+  4. Crea un recurso o una práctica
+  5. Vídeos con HyperFrames: instalación y primer vídeo
+  6. Una voz gratuita para tus vídeos
+  7. Tu vídeo explicativo completo
+  8. Tutoriales con capturas paso a paso
+
+- **Lifehacks con Antigravity** (nivel avanzado) · `lifehacks/`
+  1. Ordena tu pendrive para clase
+  2. Limpia tu Android TV (o un móvil o tablet viejo)
+  3. Comprime vídeos para Classroom
+  4. Gestión de PDF sin webs dudosas
+  5. Códigos QR en lote
 
 > Norma de toda la formación: nunca des acceso a un agente de IA a una carpeta con datos personales de nadie
 > (ni tuyos, ni de tus alumnos, ni de tus compañeros).
