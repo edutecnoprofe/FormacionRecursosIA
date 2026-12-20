@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calculadora de horas · Formación en Centro</title>
+<style>
+:root{
+  --fondo:#f4f5f9;--papel:#fff;--texto:#1b2130;--suave:#5d6679;--linea:#e1e5ee;--sombra:0 1px 2px rgba(20,30,60,.06),0 6px 24px rgba(20,30,60,.07);
+  --basica:#2fa36b;--inter:#3b6fe0;--avan:#8a4fd8;--libre:#e0912f;--bonus:#d9467a;
+  --ok:#2fa36b;--max:#8a4fd8;--falta:#e0912f;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--fondo:#12151b;--papel:#1c2129;--texto:#e8ecf2;--suave:#a1abbc;--linea:#2c333f;--sombra:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.25);
+  --basica:#4cc58a;--inter:#7aa2ff;--avan:#b28cf0;--libre:#f0ac55;--bonus:#f06d9b;--ok:#4cc58a;--max:#b28cf0;--falta:#f0ac55}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.envoltura{max-width:1180px;margin:0 auto;padding:28px 16px 60px}
+header .serie{margin:0;color:var(--suave);font-size:.85rem;text-transform:uppercase;letter-spacing:.07em}
+header h1{margin:.15em 0 .2em;font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.15}
+header p.entrada{margin:0;color:var(--suave);max-width:760px}
+.reglas{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.regla{display:inline-flex;align-items:center;gap:7px;background:var(--papel);border:1px solid var(--linea);border-radius:999px;padding:5px 12px;font-size:.88rem}
+.punto{width:10px;height:10px;border-radius:50%;background:var(--c)}
+
+/* escenarios */
+.escenarios{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 18px}
+.pestana{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--linea);background:var(--papel);border-radius:12px;padding:7px 12px;box-shadow:var(--sombra)}
+.pestana.activa{border-color:var(--inter);outline:2px solid var(--inter);outline-offset:-1px}
+.pestana .nombre{font-weight:600}
+.pestana .mini{font-variant-numeric:tabular-nums;font-size:.8rem;padding:1px 8px;border-radius:999px;color:#fff;background:var(--falta)}
+.pestana .mini.ok{background:var(--ok)}.pestana .mini.max{background:var(--max)}
+.btn{border:1px solid var(--linea);background:var(--papel);border-radius:10px;padding:7px 12px;font-size:.9rem}
+.btn:hover,.pestana:hover{border-color:var(--suave)}
+.btn.prim{background:var(--inter);border-color:var(--inter);color:#fff;font-weight:600}
+.btn.peq{padding:3px 9px;font-size:.8rem;border-radius:8px}
+select.btn{appearance:auto}
+.herr{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+
+.rejilla{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+@media (max-width:920px){.rejilla{grid-template-columns:1fr}}
+
+/* bloques */
+.bloque{background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:16px 18px 18px;margin-bottom:16px;box-shadow:var(--sombra);border-top:4px solid var(--c)}
+.bloque-cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bloque-cab h2{margin:0;font-size:1.12rem}
+.nivel{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);padding:2px 9px;border-radius:999px}
+.bloque-cab .cuenta{margin-left:auto;color:var(--suave);font-size:.88rem;font-variant-numeric:tabular-nums}
+.barra-bloque{height:5px;border-radius:9px;background:var(--linea);margin:10px 0 12px;overflow:hidden}
+.barra-bloque i{display:block;height:100%;background:var(--c);width:0;transition:width .3s}
+.tareas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.tarea{display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--linea);background:transparent;border-radius:11px;padding:8px 10px;transition:background .15s,border-color .15s,transform .1s}
+.tarea:active{transform:scale(.98)}
+.tarea .caja-v{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--linea);display:grid;place-items:center;transition:.15s}
+.tarea .caja-v svg{width:13px;height:13px;opacity:0;stroke:#fff}
+.tarea .t{flex:1;font-size:.9rem;line-height:1.25}
+.tarea .t small{display:block;color:var(--suave);font-size:.75rem}
+.tarea .h{flex:none;font-size:.8rem;font-weight:700;color:var(--suave);font-variant-numeric:tabular-nums}
+.tarea.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.tarea.on .caja-v{background:var(--c);border-color:var(--c)}
+.tarea.on .caja-v svg{opacity:1}
+.tarea.on .h{color:var(--c)}
+.tarea.pendiente .t small{font-style:italic}
+
+.libre-op{display:flex;flex-wrap:wrap;gap:8px}
+.libre-op button{border:1.5px solid var(--linea);background:transparent;border-radius:11px;padding:9px 14px;min-width:92px;text-align:left}
+.libre-op button b{display:block;font-size:1.05rem}
+.libre-op button span{font-size:.75rem;color:var(--suave)}
+.libre-op button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.libre-op button.on b{color:var(--c)}
+
+/* resumen */
+.resumen{position:sticky;top:16px;background:var(--papel);border:1px solid var(--linea);border-radius:18px;padding:20px;box-shadow:var(--sombra)}
+.anillo{position:relative;width:220px;height:220px;margin:0 auto 6px}
+.anillo svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anillo .centro{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.anillo .num{font-size:3.3rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.anillo .uni{color:var(--suave);font-size:.9rem}
+.estado{text-align:center;font-weight:700;margin:4px 0 14px;padding:8px 10px;border-radius:12px;color:#fff;background:var(--falta);transition:background .3s}
+.estado.ok{background:var(--ok)}.estado.max{background:var(--max)}
+.escala{position:relative;height:14px;border-radius:9px;background:var(--linea);overflow:hidden;margin:20px 0 4px}
+.escala .relleno{position:absolute;inset:0 auto 0 0;display:flex;transition:width .35s}
+.escala .relleno i{height:100%;transition:width .35s}
+.marcas{position:relative;height:18px;font-size:.72rem;color:var(--suave);font-variant-numeric:tabular-nums}
+.marcas span{position:absolute;transform:translateX(-50%)}
+.escala .linea30{position:absolute;top:0;bottom:0;width:2px;background:var(--texto);opacity:.45}
+.desglose{list-style:none;margin:14px 0 0;padding:0}
+.desglose li{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px dashed var(--linea);font-size:.92rem}
+.desglose li:last-child{border-bottom:0}
+.desglose li .v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.desglose li.inactivo{opacity:.5}
+.desglose li.total{border-top:2px solid var(--linea);border-bottom:0;margin-top:4px;padding-top:9px;font-weight:700}
+.bono{margin-top:14px;padding:11px 12px;border-radius:12px;background:color-mix(in srgb,var(--bonus) 10%,transparent);border:1px solid color-mix(in srgb,var(--bonus) 35%,transparent);font-size:.88rem}
+.bono .pips{display:flex;gap:4px;margin:7px 0 3px}
+.bono .pips i{flex:1;height:8px;border-radius:4px;background:var(--linea);transition:background .2s}
+.bono .pips i.on{background:var(--bonus)}
+.consejo{margin-top:12px;font-size:.86rem;color:var(--suave)}
+.consejo b{color:var(--texto)}
+
+/* comparar */
+dialog{border:1px solid var(--linea);border-radius:18px;background:var(--papel);color:var(--texto);padding:22px;max-width:min(920px,94vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,15,30,.45)}
+.tabla{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+.tabla th,.tabla td{padding:7px 10px;border-bottom:1px solid var(--linea);text-align:right}
+.tabla th:first-child,.tabla td:first-child{text-align:left}
+.tabla tfoot td{font-weight:800;border-bottom:0}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;color:#fff;font-size:.78rem;font-weight:700;background:var(--falta)}
+.chip.ok{background:var(--ok)}.chip.max{background:var(--max)}
+.barras-comp{display:grid;gap:10px;margin:6px 0 18px}
+.bc{display:grid;grid-template-columns:140px 1fr 56px;align-items:center;gap:10px;font-size:.9rem}
+.bc .pista{position:relative;height:16px;background:var(--linea);border-radius:9px;overflow:hidden;display:flex}
+.bc .pista i{height:100%}
+.bc .pista .l30{position:absolute;left:37.5%;top:0;bottom:0;width:2px;background:var(--texto);opacity:.45}
+.aviso{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:var(--texto);color:var(--papel);padding:9px 16px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;font-size:.9rem}
+.aviso.ver{opacity:1;transform:translateX(-50%)}
+.barra-movil{display:none}
+@media (max-width:920px){
+  .barra-movil{display:flex;align-items:center;gap:12px;position:fixed;left:10px;right:10px;bottom:10px;z-index:5;background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:9px 14px;box-shadow:0 8px 30px rgba(0,0,0,.2);cursor:pointer}
+  .barra-movil b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+  .barra-movil .chip{margin-left:auto}
+  .envoltura{padding-bottom:90px}
+}
+footer{margin-top:30px;color:var(--suave);font-size:.82rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="envoltura">
+<header>
+  <p class="serie">Formación en Centro · Recursos con IA</p>
+  <h1>Calculadora de horas certificadas</h1>
+  <p class="entrada">Marca las prácticas que quieres hacer y mira cuántas horas certificas. Prepara varios escenarios y compáralos para construir tu propio itinerario.</p>
+  <div class="reglas">
+    <span class="regla"><i class="punto" style="--c:var(--basica)"></i>Básica: 3 h</span>
+    <span class="regla"><i class="punto" style="--c:var(--inter)"></i>Intermedia: 4 h</span>
+    <span class="regla"><i class="punto" style="--c:var(--avan)"></i>Avanzada: 5 h</span>
+    <span class="regla"><i class="punto" style="--c:var(--libre)"></i>Práctica libre: 5 a 30 h</span>
+    <span class="regla"><i class="punto" style="--c:var(--bonus)"></i>Con 10 prácticas: +10 h de reuniones y tutoría entre iguales</span>
+    <span class="regla">Se certifica desde 30 h · máximo 80 h</span>
+  </div>
+</header>
+
+<div class="escenarios" id="escenarios"></div>
+
+<div class="rejilla">
+  <main id="bloques"></main>
+  <aside class="resumen" aria-live="polite">
+    <div class="anillo">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--linea)" stroke-width="11"/>
+        <circle id="arco" cx="60" cy="60" r="52" fill="none" stroke="var(--falta)" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .45s,stroke .3s"/>
+        <circle id="marca30" cx="60" cy="60" r="52" fill="none" stroke="var(--texto)" stroke-opacity=".5" stroke-width="13" stroke-dasharray="1.2 325.5"/>
+      </svg>
+      <div class="centro"><div class="num" id="total">0</div><div class="uni">horas certificadas</div></div>
+    </div>
+    <div class="estado" id="estado">Faltan 30 h para certificar</div>
+    <div class="escala"><div class="relleno" id="relleno"></div><div class="linea30" style="left:37.5%"></div></div>
+    <div class="marcas"><span style="left:0;transform:none">0</span><span style="left:37.5%">30</span><span style="left:100%;transform:translateX(-100%)">80</span></div>
+    <ul class="desglose" id="desglose"></ul>
+    <div class="bono" id="bono"></div>
+    <div class="consejo" id="consejo"></div>
+  </aside>
+</div>
+
+<footer>© 2026 edutecnoprofe · Calculadora orientativa: las horas definitivas dependen de la entrega y revisión de cada práctica.</footer>
+</div>
+
+<dialog id="dlgComparar">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><h2 style="margin:0;font-size:1.25rem">Comparar escenarios</h2><button class="btn" style="margin-left:auto" onclick="this.closest('dialog').close()">Cerrar</button></div>
+  <div class="barras-comp" id="barrasComp"></div>
+  <div style="overflow-x:auto"><table class="tabla" id="tablaComp"></table></div>
+</dialog>
+<div class="aviso" id="aviso"></div>
+<div class="barra-movil" id="barraMovil" onclick="document.querySelector('.resumen').scrollIntoView({behavior:'smooth'})"></div>
+
+<script>
+const H = {basica:3, inter:4, avan:5};
+const BONO = 10, UMBRAL = 30, MAXIMO = 80, PRACTICAS_BONO = 10;
+const BLOQUES = [
+  {id:'nb', corto:'Notebook', nombre:'Gemini Notebook', nivel:'basica', tareas:[
+    ['nb01','Crea tu cuaderno'],['nb02','Fuentes de información'],['nb03','Tu primer pódcast'],
+    ['nb04','Presentaciones e infografías'],['nb05','Tu clase en vídeo'],['nb06','Evalúa y repasa']]},
+  {id:'im', corto:'Imagen', nombre:'Generación de imágenes', nivel:'basica', tareas:[
+    ['im1','Tu primera imagen para clase'],['im2','Carteles y esquemas con texto'],['im3','El mismo personaje en varias escenas'],
+    ['im4','Consejos avanzados de imagen'],['im5','Consejos avanzados de texto en imágenes']]},
+  {id:'int', corto:'Interactiva', nombre:'Actividades interactivas con IA', nivel:'inter', tareas:[
+    ['int01','Tu primera actividad con Canvas'],['int02','Juegos para repasar'],['int03','Simulaciones: ¿qué pasa si…?'],
+    ['int04','Mapas interactivos'],['int05','Modelos en 3D'],['int06','Gráficas y datos que se mueven'],
+    ['int07','Herramientas para el día a día'],['int08','Revisar y pulir'],['int09','Compartir sin salir de Google'],
+    ['int10','Un archivo para el pendrive y la tele'],['int11','Insertarla en Google Sites'],['int12','Publicarla en la web con GitHub Pages']]},
+  {id:'teo', corto:'Teoría', nombre:'Teoría', nivel:'inter', tareas:[
+    ['teo1','Teoría 1','Próximamente'],['teo2','Teoría 2','Próximamente']]},
+  {id:'ag', corto:'Antigravity', nombre:'Antigravity', nivel:'avan', tareas:[
+    ['ag01','Qué es Antigravity y cómo empezar'],['ag02','Cuida tu cuota'],['ag03','Primero Gemini, después Antigravity'],
+    ['ag04','Crea un recurso o una práctica'],['ag05','Vídeos con HyperFrames'],['ag06','Una voz gratuita para tus vídeos'],
+    ['ag07','Tu vídeo explicativo completo'],['ag08','Tutoriales con capturas paso a paso'],['ag09','Conecta Antigravity con Blender'],
+    ['ag10','Diseña e imprime en 3D con SolidCraft']]},
+  {id:'lh', corto:'Lifehack', nombre:'Lifehacks de Antigravity', nivel:'avan', tareas:[
+    ['lh1','Ordena tu pendrive para clase'],['lh2','Limpia tu Android TV'],['lh3','Comprime vídeos para Classroom'],
+    ['lh4','Gestión de PDF sin webs dudosas'],['lh5','Códigos QR en lote']]},
+];
+const LIBRE = [
+  [0,'Nada'],[5,'Un trabajo sencillo'],[10,'2-3 trabajos o uno elaborado'],[20,'Varios trabajos o un proyecto'],[30,'Proyecto grande o muchos trabajos']];
+const NIVEL_TXT = {basica:'Básica', inter:'Intermedia', avan:'Avanzada'};
+const COLOR = {basica:'var(--basica)', inter:'var(--inter)', avan:'var(--avan)'};
+const TODAS = BLOQUES.flatMap(b => b.tareas.map(t => ({id:t[0], nivel:b.nivel, bloque:b.id})));
+
+const EJEMPLOS = {
+  'Básico: Notebook + 4 de imagen': {sel:['nb01','nb02','nb03','nb04','nb05','nb06','im1','im2','im3','im4'], libre:0},
+  'Mínimo con interactivas': {sel:['int01','int02','int03','int04','int05','int06','int07','int08','teo1','teo2'], libre:0},
+  'Visual: imagen + interactivas': {sel:['im1','im2','im3','im4','im5','int01','int02','int03','int04','int05','int06'], libre:10},
+  'Experto: todo Antigravity': {sel:['ag01','ag02','ag03','ag04','ag05','ag06','ag07','ag08','ag09','ag10'], libre:20},
+  'Todas las avanzadas': {sel:TODAS.filter(t=>t.nivel==='avan').map(t=>t.id), libre:0},
+};
+
+let estado = cargar();
+function nuevo(nombre){ return {nombre, sel:[], libre:0}; }
+function cargar(){
+  const hash = location.hash.slice(1);
+  if (hash) { try { const e = desdeEnlace(hash); history.replaceState(null,'',location.pathname);
+    const guardado = leerLocal(); guardado.esc.push(e); guardado.act = guardado.esc.length-1; return guardado; } catch(_){} }
+  return leerLocal();
+}
+function leerLocal(){
+  try { const s = JSON.parse(localStorage.getItem('calc_fc_v1')); if (s && s.esc && s.esc.length) return s; } catch(_){}
+  return {esc:[nuevo('Mi itinerario')], act:0};
+}
+function guardar(){ localStorage.setItem('calc_fc_v1', JSON.stringify(estado)); }
+const esc = () => estado.esc[estado.act];
+
+function calcular(e){
+  const s = new Set(e.sel);
+  const por = {basica:0, inter:0, avan:0};
+  const n = {basica:0, inter:0, avan:0};
+  TODAS.forEach(t => { if (s.has(t.id)) { por[t.nivel] += H[t.nivel]; n[t.nivel]++; } });
+  const practicas = n.basica + n.inter + n.avan + (e.libre > 0 ? 1 : 0);
+  const bono = practicas >= PRACTICAS_BONO ? BONO : 0;
+  const bruto = por.basica + por.inter + por.avan + e.libre + bono;
+  const total = Math.min(bruto, MAXIMO);
+  const cert = total >= UMBRAL ? total : 0;
+  return {por, n, practicas, bono, bruto, total, cert};
+}
+const claseEstado = r => r.bruto >= MAXIMO ? 'max' : (r.total >= UMBRAL ? 'ok' : '');
+
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+function pintarBloques(){
+  const e = esc(), s = new Set(e.sel);
+  let html = '';
+  for (const b of BLOQUES) {
+    const marcadas = b.tareas.filter(t => s.has(t[0])).length;
+    html += `<section class="bloque" style="--c:${COLOR[b.nivel]}">
+      <div class="bloque-cab"><h2>${b.nombre}</h2><span class="nivel">${NIVEL_TXT[b.nivel]} · ${H[b.nivel]} h</span>
+      <span class="cuenta">${marcadas}/${b.tareas.length} · ${marcadas*H[b.nivel]} h</span>
+      <button class="btn peq" data-todo="${b.id}">${marcadas===b.tareas.length?'Quitar todas':'Todas'}</button></div>
+      <div class="barra-bloque"><i style="width:${100*marcadas/b.tareas.length}%"></i></div>
+      <div class="tareas">${b.tareas.map((t,i) => `<button class="tarea ${s.has(t[0])?'on':''} ${t[2]?'pendiente':''}" data-t="${t[0]}" aria-pressed="${s.has(t[0])}">
+        <span class="caja-v">${CHECK}</span><span class="t">${t[1]}<small>${t[2] || b.corto + (i+1)}</small></span><span class="h">${H[b.nivel]} h</span></button>`).join('')}</div>
+    </section>`;
+  }
+  html += `<section class="bloque" style="--c:var(--libre)">
+    <div class="bloque-cab"><h2>Práctica libre</h2><span class="nivel">5 a 30 h</span><span class="cuenta">${e.libre} h</span></div>
+    <p style="margin:8px 0 12px;color:var(--suave);font-size:.9rem">Trabajos extra de cualquier tipo. Las horas dependen del número de trabajos y de la dedicación. Cuenta como una práctica.</p>
+    <div class="libre-op">${LIBRE.map(([h,txt]) => `<button data-libre="${h}" class="${e.libre===h?'on':''}"><b>${h} h</b><span>${txt}</span></button>`).join('')}</div>
+  </section>`;
+  document.getElementById('bloques').innerHTML = html;
+}
+
+function pintarResumen(){
+  const r = calcular(esc());
+  document.getElementById('total').textContent = r.total;
+  const arco = document.getElementById('arco');
+  arco.style.strokeDashoffset = 326.7 * (1 - r.total / MAXIMO);
+  const cls = claseEstado(r);
+  arco.style.stroke = cls === 'max' ? 'var(--max)' : cls === 'ok' ? 'var(--ok)' : 'var(--falta)';
+  document.getElementById('marca30').setAttribute('stroke-dashoffset', -(326.7*UMBRAL/MAXIMO - .6));
+  const est = document.getElementById('estado');
+  est.className = 'estado ' + cls;
+  est.textContent = cls === 'max' ? (r.bruto > MAXIMO ? `Máximo alcanzado: 80 h (te sobran ${r.bruto - MAXIMO} h)` : 'Máximo alcanzado: 80 h')
+    : cls === 'ok' ? `Certificas ${r.total} h` : `Faltan ${UMBRAL - r.total} h para certificar`;
+  const partes = [['basica',r.por.basica],['inter',r.por.inter],['avan',r.por.avan],['libre',esc().libre],['bonus',r.bono]];
+  let acum = 0;
+  document.getElementById('relleno').innerHTML = partes.map(([k,v]) => {
+    const w = Math.max(0, Math.min(v, MAXIMO - acum)); acum += w;
+    return `<i style="width:${100*w/MAXIMO}%;background:var(--${k})"></i>`; }).join('');
+  document.getElementById('relleno').style.width = '100%';
+  const fila = (c, txt, n, v, act=true) => `<li class="${act?'':'inactivo'}"><i class="punto" style="--c:var(--${c})"></i>${txt}${n!==null?` <span style="color:var(--suave)">× ${n}</span>`:''}<span class="v">${v} h</span></li>`;
+  document.getElementById('desglose').innerHTML =
+    fila('basica','Básicas', r.n.basica, r.por.basica, r.n.basica>0) +
+    fila('inter','Intermedias', r.n.inter, r.por.inter, r.n.inter>0) +
+    fila('avan','Avanzadas', r.n.avan, r.por.avan, r.n.avan>0) +
+    fila('libre','Práctica libre', null, esc().libre, esc().libre>0) +
+    fila('bonus','Reuniones y tutoría', null, r.bono, r.bono>0) +
+    `<li class="total">Total${r.bruto>MAXIMO?` <span style="color:var(--suave);font-weight:400">(${r.bruto} h, tope 80)</span>`:''}<span class="v">${r.total} h</span></li>`;
+  const pips = Array.from({length:PRACTICAS_BONO}, (_,i) => `<i class="${i<r.practicas?'on':''}"></i>`).join('');
+  document.getElementById('bono').innerHTML = `<b>Prácticas: ${r.practicas}</b>${r.bono ? ' · <b>+10 h</b> de reuniones y tutoría entre iguales ✓' : ` · te faltan ${PRACTICAS_BONO - r.practicas} para sumar +10 h`}<div class="pips">${pips}</div>`;
+  document.getElementById('consejo').innerHTML = consejo(r);
+  document.getElementById('barraMovil').innerHTML = `<b>${r.total} h</b><span style="color:var(--suave);font-size:.85rem">${r.practicas} prácticas${r.bono?' · +10 h reuniones':''}</span><span class="chip ${cls}">${cls==='max'?'Máximo':cls==='ok'?'Certifica':'Faltan '+(UMBRAL-r.total)+' h'}</span>`;
+  pintarEscenarios();
+}
+
+function consejo(r){
+  if (r.bruto >= MAXIMO) return r.bruto > MAXIMO ? `Ya llegas al máximo. Podrías quitar prácticas por valor de <b>${r.bruto - MAXIMO} h</b> y seguir certificando 80 h.` : '';
+  if (r.total >= UMBRAL) return `Te quedan <b>${MAXIMO - r.total} h</b> hasta el máximo de 80.`;
+  const faltan = UMBRAL - r.total;
+  if (r.practicas < PRACTICAS_BONO && r.practicas + Math.ceil(Math.max(0,faltan - BONO)/3) <= PRACTICAS_BONO) {
+    const p = PRACTICAS_BONO - r.practicas;
+    return `Con <b>${p} práctica${p>1?'s':''} más</b> (de cualquier nivel) sumas también las 10 h de reuniones.`;
+  }
+  return `Te faltan <b>${faltan} h</b>: por ejemplo ${Math.ceil(faltan/3)} básicas, ${Math.ceil(faltan/4)} intermedias o ${Math.ceil(faltan/5)} avanzadas.`;
+}
+
+function pintarEscenarios(){
+  const cont = document.getElementById('escenarios');
+  const ej = Object.keys(EJEMPLOS).map(k => `<option>${k}</option>`).join('');
+  cont.innerHTML = estado.esc.map((e,i) => { const r = calcular(e), c = claseEstado(r);
+    return `<button class="pestana ${i===estado.act?'activa':''}" data-esc="${i}" title="Doble clic para renombrar"><span class="nombre">${esc_html(e.nombre)}</span><span class="mini ${c}">${r.total} h</span></button>`; }).join('') +
+    `<button class="btn" data-acc="nuevo" title="Nuevo escenario vacío">＋ Nuevo</button>
+    <div class="herr">
+      <select class="btn" id="ejemplo"><option value="">Cargar un ejemplo…</option>${ej}</select>
+      <button class="btn" data-acc="duplicar">Duplicar</button>
+      <button class="btn" data-acc="renombrar">Renombrar</button>
+      <button class="btn" data-acc="vaciar">Vaciar</button>
+      <button class="btn" data-acc="borrar" ${estado.esc.length<2?'disabled':''}>Borrar</button>
+      <button class="btn" data-acc="enlace">Copiar enlace</button>
+      <button class="btn prim" data-acc="comparar" ${estado.esc.length<2?'disabled title="Crea al menos dos escenarios"':''}>Comparar</button>
+    </div>`;
+}
+const esc_html = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function todo(){ pintarBloques(); pintarResumen(); guardar(); }
+
+document.getElementById('bloques').addEventListener('click', ev => {
+  const t = ev.target.closest('[data-t]'), b = ev.target.closest('[data-todo]'), l = ev.target.closest('[data-libre]');
+  const e = esc();
+  if (t) { const id = t.dataset.t; e.sel = e.sel.includes(id) ? e.sel.filter(x => x!==id) : [...e.sel, id]; }
+  else if (b) { const ids = BLOQUES.find(x => x.id===b.dataset.todo).tareas.map(x=>x[0]);
+    const todas = ids.every(id => e.sel.includes(id));
+    e.sel = todas ? e.sel.filter(x => !ids.includes(x)) : [...new Set([...e.sel, ...ids])]; }
+  else if (l) e.libre = +l.dataset.libre;
+  else return;
+  todo();
+});
+
+document.getElementById('escenarios').addEventListener('click', ev => {
+  const p = ev.target.closest('[data-esc]'), a = ev.target.closest('[data-acc]');
+  if (p) { estado.act = +p.dataset.esc; todo(); return; }
+  if (!a) return;
+  const e = esc();
+  switch (a.dataset.acc) {
+    case 'nuevo': estado.esc.push(nuevo('Escenario ' + (estado.esc.length+1))); estado.act = estado.esc.length-1; break;
+    case 'duplicar': estado.esc.push({nombre: e.nombre + ' (copia)', sel:[...e.sel], libre:e.libre}); estado.act = estado.esc.length-1; break;
+    case 'renombrar': return renombrar();
+    case 'vaciar': e.sel = []; e.libre = 0; break;
+    case 'borrar': if (!confirm(`¿Borrar «${e.nombre}»?`)) return; estado.esc.splice(estado.act,1); estado.act = Math.max(0, estado.act-1); break;
+    case 'enlace': return copiarEnlace();
+    case 'comparar': return comparar();
+  }
+  todo();
+});
+document.getElementById('escenarios').addEventListener('dblclick', ev => { if (ev.target.closest('[data-esc]')) renombrar(); });
+document.getElementById('escenarios').addEventListener('change', ev => {
+  if (ev.target.id !== 'ejemplo' || !ev.target.value) return;
+  const k = ev.target.value, d = EJEMPLOS[k];
+  estado.esc.push({nombre:k.split(':')[0], sel:[...d.sel], libre:d.libre}); estado.act = estado.esc.length-1;
+  todo(); avisar('Ejemplo cargado como escenario nuevo');
+});
+function renombrar(){ const n = prompt('Nombre del escenario', esc().nombre); if (n && n.trim()) { esc().nombre = n.trim().slice(0,40); todo(); } }
+
+function aEnlace(e){
+  const bits = TODAS.map(t => e.sel.includes(t.id) ? 1 : 0);
+  let hex = ''; for (let i=0;i<bits.length;i+=4) hex += parseInt(bits.slice(i,i+4).join('').padEnd(4,'0'),2).toString(16);
+  return `${hex}.${e.libre}.${encodeURIComponent(e.nombre)}`;
+}
+function desdeEnlace(h){
+  const [hex, libre, ...resto] = h.split('.'); const nombre = resto.join('.');
+  const bits = [...hex].flatMap(c => parseInt(c,16).toString(2).padStart(4,'0').split('').map(Number));
+  return {nombre: decodeURIComponent(nombre || 'Compartido').slice(0,40), sel: TODAS.filter((t,i) => bits[i]).map(t=>t.id),
+          libre: LIBRE.some(x=>x[0]===+libre) ? +libre : 0};
+}
+function copiarEnlace(){
+  const url = location.origin + location.pathname + '#' + aEnlace(esc());
+  navigator.clipboard.writeText(url).then(() => avisar('Enlace copiado: al abrirlo se carga este escenario'), () => prompt('Copia este enlace', url));
+}
+
+function comparar(){
+  const rs = estado.esc.map(e => ({e, r:calcular(e)}));
+  document.getElementById('barrasComp').innerHTML = rs.map(({e,r}) => {
+    let acum = 0; const seg = [['basica',r.por.basica],['inter',r.por.inter],['avan',r.por.avan],['libre',e.libre],['bonus',r.bono]].map(([k,v]) => {
+      const w = Math.max(0, Math.min(v, MAXIMO-acum)); acum += w; return `<i style="width:${100*w/MAXIMO}%;background:var(--${k})"></i>`; }).join('');
+    return `<div class="bc"><span>${esc_html(e.nombre)}</span><div class="pista">${seg}<span class="l30"></span></div><b style="text-align:right">${r.total} h</b></div>`; }).join('');
+  const filas = [
+    ['Básicas', r => `${r.n.basica} · ${r.por.basica} h`], ['Intermedias', r => `${r.n.inter} · ${r.por.inter} h`],
+    ['Avanzadas', r => `${r.n.avan} · ${r.por.avan} h`], ['Práctica libre', (r,e) => `${e.libre} h`],
+    ['Nº de prácticas', r => r.practicas], ['Reuniones y tutoría', r => `${r.bono} h`]];
+  document.getElementById('tablaComp').innerHTML =
+    `<thead><tr><th></th>${rs.map(({e}) => `<th>${esc_html(e.nombre)}</th>`).join('')}</tr></thead><tbody>` +
+    filas.map(([n,f]) => `<tr><td>${n}</td>${rs.map(({e,r}) => `<td>${f(r,e)}</td>`).join('')}</tr>`).join('') +
+    `</tbody><tfoot><tr><td>Certifica</td>${rs.map(({r}) => { const c = claseEstado(r); return `<td><span class="chip ${c}">${c ? r.total + ' h' : 'No (' + r.total + ' h)'}</span></td>`; }).join('')}</tr></tfoot>`;
+  document.getElementById('dlgComparar').showModal();
+}
+
+let tAviso; function avisar(t){ const a = document.getElementById('aviso'); a.textContent = t; a.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => a.classList.remove('ver'), 2200); }
+
+todo();
+</script>
+</body>
+</html>
