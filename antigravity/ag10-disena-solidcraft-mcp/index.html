@@ -17,8 +17,8 @@
 <div class="video"><video controls preload="metadata" poster="poster.jpg" src="video.mp4"></video></div>
 <div class="aviso">Cada servidor MCP es un programa con acceso a tu ordenador: instala solo los oficiales o revisados y lee cada permiso. Y nunca abras como proyecto una carpeta con datos personales: ni tuyos, ni de tu alumnado, ni de tus compañeros.</div>
 <section class="caja"><h2>Objetivo</h2><p>Diseñar una pieza paramétrica con Antigravity y SolidCraft por MCP y prepararla para imprimir.</p></section>
-<section><h2>Ideas clave</h2><div class="conceptos"><div class="concepto"><code>Paramétrico</code><p>Las medidas son parámetros: cambias un valor y la pieza se rehace sola.</p></div><div class="concepto"><code>MCP de SolidCraft</code><p>SolidCraft trae su propio servidor MCP: el programa <code>solidcraft-cli</code> con la opción <code>mcp</code>.</p></div><div class="concepto"><code>Segundo plano</code><p>Si la ventana de SolidCraft no está conectada, el agente diseña sin verla y guarda el archivo <i>.sc</i> para abrirlo después.</p></div><div class="concepto"><code>STL y laminado</code><p>El STL es la pieza para imprimir. Bambu Studio la lamina: calcula capas, tiempo y filamento.</p></div><div class="concepto"><code>Cuota</code><p>Diseñar en 3D gasta mucho: esta pieza se llevó casi la cuarta parte de la cuota semanal.</p></div></div></section>
-<section><h2>Configuración (mcp_config.json)</h2><p>En Antigravity, el archivo está en la carpeta de tu usuario: <code>.gemini/config/mcp_config.json</code>. Si ya tiene otros servidores, añade solo el bloque de este dentro de <code>mcpServers</code>.</p><div class="peticion"><span class="rotulo">mcp_config.json</span><button class="copiar" type="button">Copiar</button><span class="texto" style="white-space:pre;font-family:monospace;overflow-x:auto;display:block">{
+<section><h2>Ideas clave</h2><div class="conceptos"><div class="concepto"><code>Paramétrico</code><p>Las medidas son parámetros: cambias un valor y la pieza se rehace sola.</p></div><div class="concepto"><code>MCP de SolidCraft</code><p>SolidCraft trae su propio servidor MCP: el programa <code>solidcraft-cli</code> con la opción <code>mcp</code>.</p></div><div class="concepto"><code>Segundo plano</code><p>Si la ventana de SolidCraft no está conectada, el agente diseña sin verla y guarda el archivo <i>.sc</i> para abrirlo después.</p></div><div class="concepto"><code>STL y laminado</code><p>El STL es la pieza para imprimir. Bambu Studio la lamina: calcula capas, tiempo y filamento.</p></div><div class="concepto"><code>Cuota</code><p>Diseñar en 3D gasta mucho: esta pieza se llevó un 23 % de la cuota semanal.</p></div></div></section>
+<section><h2>Configuración (mcp_config.json)</h2><p><a class="boton" href="mcp_config.json" download>Descargar mcp_config.json</a></p><ol><li>Abre tu carpeta de usuario (en Windows, <code>C:\Users\tu_usuario</code>) y entra en <code>.gemini</code> → <code>config</code>. Si no existe <code>config</code>, créala.</li><li>Si no hay ningún <code>mcp_config.json</code>, copia ahí el que has descargado.</li><li>Si ya hay uno, ábrelo con el Bloc de notas y pega el bloque de este servidor dentro de <code>mcpServers</code>, separado de los demás por una coma.</li><li>Guarda, cierra Antigravity del todo y vuelve a abrirlo.</li></ol><div class="peticion"><span class="rotulo">mcp_config.json</span><button class="copiar" type="button">Copiar</button><span class="texto" style="white-space:pre;font-family:monospace;overflow-x:auto;display:block">{
   &quot;mcpServers&quot;: {
     &quot;solidcraft&quot;: {
       &quot;command&quot;: &quot;C:\\Program Files\\SolidCraft\\solidcraft-cli.exe&quot;,
@@ -32,7 +32,7 @@
 <figure><a href="img/uso_soporte.jpg" target="_blank"><img src="img/uso_soporte.jpg" alt="Lo que vas a crear" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>El diseño</li><li><span class="num">2</span>Tiempo y filamento</li></ol></figcaption></figure>
 </section><section class="paso" id="paso-2">
 <h3><span class="paso-n">2</span>El enchufe</h3>
-<p>Añade el servidor <i>solidcraft</i> a <code>mcp_config.json</code> (ver arriba). Cierra Antigravity del todo y vuelve a abrirlo.</p>
+<p>Descarga <code>mcp_config.json</code> (apartado Configuración, arriba) y ponlo en <code>.gemini/config</code>; si ya tienes uno, copia el bloque <i>solidcraft</i> dentro de <code>mcpServers</code>. Cierra Antigravity del todo y vuelve a abrirlo.</p>
 <figure><a href="img/config_solidcraft.jpg" target="_blank"><img src="img/config_solidcraft.jpg" alt="El enchufe" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Nombre</li><li><span class="num">2</span>Programa</li></ol></figcaption></figure>
 </section><section class="paso" id="paso-3">
 <h3><span class="paso-n">3</span>SolidCraft abierto</h3>
@@ -68,7 +68,7 @@
 <figure><a href="img/08_parametros.jpg" target="_blank"><img src="img/08_parametros.jpg" alt="Parámetros" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Tabla de parámetros</li></ol></figcaption></figure>
 </section><section class="paso" id="paso-11">
 <h3><span class="paso-n">11</span>A Bambu Studio</h3>
-<p>Pídele: «Ahora abre soporte_movil.stl en Bambu Studio para laminarlo. Solo ábrelo, no cambies nada más.»</p>
+<p>Pídele: «Ahora abre soporte_movil.stl en Bambu Studio para laminarlo. Solo ábrelo, no cambies nada más.» Bambu Studio no tiene servidor MCP oficial: Antigravity lo abre con una orden normal y el laminado lo haces tú.</p>
 <figure><a href="img/11_bambu.jpg" target="_blank"><img src="img/11_bambu.jpg" alt="A Bambu Studio" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>En la placa</li><li><span class="num">2</span>Medidas</li></ol></figcaption></figure>
 </section><section class="paso" id="paso-12">
 <h3><span class="paso-n">12</span>Laminar</h3>
@@ -76,7 +76,7 @@
 <figure><a href="img/12_laminado.jpg" target="_blank"><img src="img/12_laminado.jpg" alt="Laminar" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>Filamento</li><li><span class="num">2</span>Tiempo</li></ol></figcaption></figure>
 </section><section class="paso" id="paso-13">
 <h3><span class="paso-n">13</span>¿Y la cuota?</h3>
-<p>Diseñar en 3D gasta mucho: casi la cuarta parte de la semana.</p>
+<p>Diseñar en 3D gasta mucho: un 23 % de la cuota semanal.</p>
 <figure><a href="img/13_cuota.jpg" target="_blank"><img src="img/13_cuota.jpg" alt="¿Y la cuota?" loading="lazy"></a><figcaption><ol class="marcas"><li><span class="num">1</span>9 %</li></ol></figcaption></figure>
 </section></section>
 <section class="caja"><h2>Resumen</h2><ul><li>El enchufe de SolidCraft en mcp_config.json.</li><li>Una petición con medidas y parámetros.</li><li>Comprobar volumen y medidas.</li><li>Laminar y revisar antes de imprimir.</li></ul></section>
