@@ -8,13 +8,13 @@
 <style>
 :root{
   --fondo:#f4f5f9;--papel:#fff;--texto:#1b2130;--suave:#5d6679;--linea:#e1e5ee;--sombra:0 1px 2px rgba(20,30,60,.06),0 6px 24px rgba(20,30,60,.07);
-  --basica:#2fa36b;--inter:#3b6fe0;--avan:#8a4fd8;--libre:#e0912f;--bonus:#d9467a;
+  --basica:#2fa36b;--inter:#3b6fe0;--avan:#8a4fd8;--libre:#e0912f;--minimo:#d9467a;
   --ok:#2fa36b;--max:#8a4fd8;--falta:#e0912f;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
   :root{--fondo:#12151b;--papel:#1c2129;--texto:#e8ecf2;--suave:#a1abbc;--linea:#2c333f;--sombra:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.25);
-  --basica:#4cc58a;--inter:#7aa2ff;--avan:#b28cf0;--libre:#f0ac55;--bonus:#f06d9b;--ok:#4cc58a;--max:#b28cf0;--falta:#f0ac55}
+  --basica:#4cc58a;--inter:#7aa2ff;--avan:#b28cf0;--libre:#f0ac55;--minimo:#f06d9b;--ok:#4cc58a;--max:#b28cf0;--falta:#f0ac55}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
@@ -93,10 +93,10 @@ select.btn{appearance:auto}
 .desglose li .v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
 .desglose li.inactivo{opacity:.5}
 .desglose li.total{border-top:2px solid var(--linea);border-bottom:0;margin-top:4px;padding-top:9px;font-weight:700}
-.bono{margin-top:14px;padding:11px 12px;border-radius:12px;background:color-mix(in srgb,var(--bonus) 10%,transparent);border:1px solid color-mix(in srgb,var(--bonus) 35%,transparent);font-size:.88rem}
+.bono{margin-top:14px;padding:11px 12px;border-radius:12px;background:color-mix(in srgb,var(--minimo) 10%,transparent);border:1px solid color-mix(in srgb,var(--minimo) 35%,transparent);font-size:.88rem}
 .bono .pips{display:flex;gap:4px;margin:7px 0 3px}
 .bono .pips i{flex:1;height:8px;border-radius:4px;background:var(--linea);transition:background .2s}
-.bono .pips i.on{background:var(--bonus)}
+.bono .pips i.on{background:var(--minimo)}
 .bono .min{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
 .consejo{margin-top:12px;font-size:.86rem;color:var(--suave)}
 .consejo b{color:var(--texto)}
@@ -139,7 +139,6 @@ footer{margin-top:30px;color:var(--suave);font-size:.82rem;text-align:center}
     <span class="regla"><i class="punto" style="--c:var(--inter)"></i>Intermedia: 4 h</span>
     <span class="regla"><i class="punto" style="--c:var(--avan)"></i>Avanzada: 5 h</span>
     <span class="regla"><i class="punto" style="--c:var(--libre)"></i>Práctica libre: 5 a 30 h (mínimo obligatorio: 10 h)</span>
-    <span class="regla"><i class="punto" style="--c:var(--bonus)"></i>Al cumplir los mínimos: +10 h de reuniones y tutoría entre iguales</span>
     <span class="regla"><span><b>Para certificar: 10 prácticas y 10 h de práctica libre</b> · máximo 80 h</span></span>
   </div>
 </header>
@@ -178,7 +177,8 @@ footer{margin-top:30px;color:var(--suave);font-size:.82rem;text-align:center}
 
 <script>
 const H = {basica:3, inter:4, avan:5};
-const BONO = 10, MAXIMO = 80, MIN_PRACTICAS = 10, MIN_LIBRE = 10;
+const MAXIMO = 80, MIN_PRACTICAS = 10, MIN_LIBRE = 10;
+// Tarea: [id, título, nota, nivel]. Nota y nivel son opcionales; el nivel solo se pone si no es el del bloque.
 const BLOQUES = [
   {id:'nb', corto:'Notebook', nombre:'Gemini Notebook', nivel:'basica', tareas:[
     ['nb01','Crea tu cuaderno'],['nb02','Fuentes de información'],['nb03','Tu primer pódcast'],
@@ -190,7 +190,7 @@ const BLOQUES = [
     ['int01','Tu primera actividad con Canvas'],['int02','Juegos para repasar'],['int03','Simulaciones: ¿qué pasa si…?'],
     ['int04','Mapas interactivos'],['int05','Modelos en 3D'],['int06','Gráficas y datos que se mueven'],
     ['int07','Herramientas para el día a día'],['int08','Revisar y pulir'],['int09','Compartir sin salir de Google'],
-    ['int10','Un archivo para el pendrive y la tele'],['int11','Insertarla en Google Sites'],['int12','Publicarla en la web con GitHub Pages']]},
+    ['int10','Un archivo para el pendrive y la tele'],['int11','Insertarla en Google Sites'],['int12','Publicarla en la web con GitHub Pages',null,'avan']]},
   {id:'teo', corto:'Teoría', nombre:'Teoría', nivel:'inter', tareas:[
     ['teo1','Teoría 1','Próximamente'],['teo2','Teoría 2','Próximamente']]},
   {id:'ag', corto:'Antigravity', nombre:'Antigravity', nivel:'avan', tareas:[
@@ -206,7 +206,7 @@ const LIBRE = [
   [0,'Nada'],[5,'1 pequeña (no llega al mínimo)'],[10,'1 grande o 2 pequeñas'],[20,'2 grandes o 4 pequeñas'],[30,'3 grandes o 6 pequeñas']];
 const NIVEL_TXT = {basica:'Básica', inter:'Intermedia', avan:'Avanzada'};
 const COLOR = {basica:'var(--basica)', inter:'var(--inter)', avan:'var(--avan)'};
-const TODAS = BLOQUES.flatMap(b => b.tareas.map(t => ({id:t[0], nivel:b.nivel, bloque:b.id})));
+const TODAS = BLOQUES.flatMap(b => b.tareas.map(t => ({id:t[0], nivel:t[3] || b.nivel, bloque:b.id})));
 
 const EJEMPLOS = {
   'Básico: Notebook + 3 de imagen': {sel:['nb01','nb02','nb03','nb04','nb05','nb06','im1','im2','im3'], libre:10},
@@ -242,10 +242,9 @@ function calcular(e){
   const faltaP = Math.max(0, MIN_PRACTICAS - 1 - tareas);
   const faltaL = Math.max(0, MIN_LIBRE - e.libre);
   const certifica = faltaP === 0 && faltaL === 0;
-  const bono = certifica ? BONO : 0;
-  const bruto = por.basica + por.inter + por.avan + e.libre + bono;
+  const bruto = por.basica + por.inter + por.avan + e.libre;
   const total = Math.min(bruto, MAXIMO);
-  return {por, n, practicas, bono, bruto, total, faltaP, faltaL, certifica};
+  return {por, n, practicas, bruto, total, faltaP, faltaL, certifica};
 }
 const claseEstado = r => !r.certifica ? '' : r.bruto >= MAXIMO ? 'max' : 'ok';
 function textoFalta(r){
@@ -261,19 +260,21 @@ function pintarBloques(){
   const e = esc(), s = new Set(e.sel);
   let html = '';
   for (const b of BLOQUES) {
-    const marcadas = b.tareas.filter(t => s.has(t[0])).length;
+    const nivelDe = t => t[3] || b.nivel;
+    const hechas = b.tareas.filter(t => s.has(t[0])), marcadas = hechas.length;
+    const horas = hechas.reduce((a,t) => a + H[nivelDe(t)], 0);
     html += `<section class="bloque" style="--c:${COLOR[b.nivel]}">
       <div class="bloque-cab"><h2>${b.nombre}</h2><span class="nivel">${NIVEL_TXT[b.nivel]} · ${H[b.nivel]} h</span>
-      <span class="cuenta">${marcadas}/${b.tareas.length} · ${marcadas*H[b.nivel]} h</span>
+      <span class="cuenta">${marcadas}/${b.tareas.length} · ${horas} h</span>
       <button class="btn peq" data-todo="${b.id}">${marcadas===b.tareas.length?'Quitar todas':'Todas'}</button></div>
       <div class="barra-bloque"><i style="width:${100*marcadas/b.tareas.length}%"></i></div>
-      <div class="tareas">${b.tareas.map((t,i) => `<button class="tarea ${s.has(t[0])?'on':''} ${t[2]?'pendiente':''}" data-t="${t[0]}" aria-pressed="${s.has(t[0])}">
-        <span class="caja-v">${CHECK}</span><span class="t">${t[1]}<small>${t[2] || b.corto + (i+1)}</small></span><span class="h">${H[b.nivel]} h</span></button>`).join('')}</div>
+      <div class="tareas">${b.tareas.map((t,i) => `<button class="tarea ${s.has(t[0])?'on':''} ${t[2]?'pendiente':''}" data-t="${t[0]}" style="--c:${COLOR[nivelDe(t)]}" aria-pressed="${s.has(t[0])}">
+        <span class="caja-v">${CHECK}</span><span class="t">${t[1]}<small>${t[2] || b.corto + (i+1)}${t[3] ? ` · <b style="color:var(--c)">${NIVEL_TXT[t[3]]}</b>` : ''}</small></span><span class="h">${H[nivelDe(t)]} h</span></button>`).join('')}</div>
     </section>`;
   }
   html += `<section class="bloque" style="--c:var(--libre)">
     <div class="bloque-cab"><h2>Práctica libre</h2><span class="nivel">5 a 30 h</span><span class="cuenta">${e.libre} h</span></div>
-    <p style="margin:8px 0 12px;color:var(--suave);font-size:.9rem">Trabajos extra de cualquier tipo. <b>Obligatorio entregar al menos 10 h</b> (1 práctica grande o 2 pequeñas): sin ellas no se certifica ni se suman las reuniones. En total cuenta como una práctica.</p>
+    <p style="margin:8px 0 12px;color:var(--suave);font-size:.9rem">Trabajos extra de cualquier tipo. <b>Obligatorio entregar al menos 10 h</b> (1 práctica grande o 2 pequeñas): sin ellas no se certifica. En total cuenta como una práctica.</p>
     <div class="libre-op">${LIBRE.map(([h,txt]) => `<button data-libre="${h}" class="${e.libre===h?'on':''}"><b>${h} h</b><span>${txt}</span></button>`).join('')}</div>
   </section>`;
   document.getElementById('bloques').innerHTML = html;
@@ -291,7 +292,7 @@ function pintarResumen(){
   est.className = 'estado ' + cls;
   est.textContent = cls === 'max' ? (r.bruto > MAXIMO ? `Máximo alcanzado: 80 h (te sobran ${r.bruto - MAXIMO} h)` : 'Máximo alcanzado: 80 h')
     : cls === 'ok' ? `Certificas ${r.total} h` : 'Todavía no certifica';
-  const partes = [['basica',r.por.basica],['inter',r.por.inter],['avan',r.por.avan],['libre',esc().libre],['bonus',r.bono]];
+  const partes = [['basica',r.por.basica],['inter',r.por.inter],['avan',r.por.avan],['libre',esc().libre]];
   let acum = 0;
   document.getElementById('relleno').innerHTML = partes.map(([k,v]) => {
     const w = Math.max(0, Math.min(v, MAXIMO - acum)); acum += w;
@@ -303,19 +304,18 @@ function pintarResumen(){
     fila('inter','Intermedias', r.n.inter, r.por.inter, r.n.inter>0) +
     fila('avan','Avanzadas', r.n.avan, r.por.avan, r.n.avan>0) +
     fila('libre','Práctica libre', null, esc().libre, esc().libre>0) +
-    fila('bonus','Reuniones y tutoría', null, r.bono, r.bono>0) +
     `<li class="total">Total${r.bruto>MAXIMO?` <span style="color:var(--suave);font-weight:400">(${r.bruto} h, tope 80)</span>`:''}<span class="v">${r.total} h</span></li>`;
   const pips = (n, tot) => `<div class="pips">${Array.from({length:tot}, (_,i) => `<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
   document.getElementById('bono').innerHTML = `<b>Mínimos para certificar</b>
     <div class="min"><span>${r.practicas>=MIN_PRACTICAS?'✓ ':''}Prácticas (la libre cuenta como una)</span><b>${r.practicas}/${MIN_PRACTICAS}</b></div>${pips(r.practicas, MIN_PRACTICAS)}
     <div class="min"><span>${r.faltaL?'':'✓ '}Práctica libre</span><b>${esc().libre}/${MIN_LIBRE} h</b></div>${pips(esc().libre/5, MIN_LIBRE/5)}`;
   document.getElementById('consejo').innerHTML = consejo(r);
-  document.getElementById('barraMovil').innerHTML = `<b class="n">${r.total} h</b><span class="d"><b class="${cls}">${r.certifica ? (cls==='max'?'Certifica el máximo':'Certifica') : 'Todavía no certifica'}</b><small>${r.certifica ? r.practicas+' prácticas · incluye 10 h de reuniones' : textoFalta(r)}</small></span>`;
+  document.getElementById('barraMovil').innerHTML = `<b class="n">${r.total} h</b><span class="d"><b class="${cls}">${r.certifica ? (cls==='max'?'Certifica el máximo':'Certifica') : 'Todavía no certifica'}</b><small>${r.certifica ? r.practicas+' prácticas · mínimos cumplidos' : textoFalta(r)}</small></span>`;
   pintarEscenarios();
 }
 
 function consejo(r){
-  if (!r.certifica) return `<b>${textoFalta(r)}.</b> Al cumplir los mínimos se suman además las 10 h de reuniones y tutoría.`;
+  if (!r.certifica) return `<b>${textoFalta(r)}.</b>`;
   if (r.bruto > MAXIMO) return `Superas el máximo en <b>${r.bruto - MAXIMO} h</b>.`;
   return r.bruto === MAXIMO ? '' : `Te quedan <b>${MAXIMO - r.total} h</b> hasta el máximo de 80.`;
 }
@@ -396,13 +396,13 @@ function copiarEnlace(){
 function comparar(){
   const rs = estado.esc.map(e => ({e, r:calcular(e)}));
   document.getElementById('barrasComp').innerHTML = rs.map(({e,r}) => {
-    let acum = 0; const seg = [['basica',r.por.basica],['inter',r.por.inter],['avan',r.por.avan],['libre',e.libre],['bonus',r.bono]].map(([k,v]) => {
+    let acum = 0; const seg = [['basica',r.por.basica],['inter',r.por.inter],['avan',r.por.avan],['libre',e.libre]].map(([k,v]) => {
       const w = Math.max(0, Math.min(v, MAXIMO-acum)); acum += w; return `<i style="width:${100*w/MAXIMO}%;background:var(--${k})"></i>`; }).join('');
     return `<div class="bc"><span>${esc_html(e.nombre)}</span><div class="pista">${seg}</div><b style="text-align:right">${r.total} h</b></div>`; }).join('');
   const filas = [
     ['Básicas', r => `${r.n.basica} · ${r.por.basica} h`], ['Intermedias', r => `${r.n.inter} · ${r.por.inter} h`],
     ['Avanzadas', r => `${r.n.avan} · ${r.por.avan} h`], ['Práctica libre', (r,e) => `${e.libre} h`],
-    ['Nº de prácticas', r => r.practicas], ['Falta para certificar', r => r.certifica ? '—' : textoFalta(r).replace(/^Faltan? /,'')], ['Reuniones y tutoría', r => `${r.bono} h`]];
+    ['Nº de prácticas', r => r.practicas], ['Falta para certificar', r => r.certifica ? '—' : textoFalta(r).replace(/^Faltan? /,'')]];
   document.getElementById('tablaComp').innerHTML =
     `<thead><tr><th></th>${rs.map(({e}) => `<th>${esc_html(e.nombre)}</th>`).join('')}</tr></thead><tbody>` +
     filas.map(([n,f]) => `<tr><td>${n}</td>${rs.map(({e,r}) => `<td>${f(r,e)}</td>`).join('')}</tr>`).join('') +
